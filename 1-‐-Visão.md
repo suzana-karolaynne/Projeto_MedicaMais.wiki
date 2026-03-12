@@ -1,4 +1,4 @@
-# Objetivo Geral<https://github.com/suzana-karolaynne/Projeto-ajuda-idoso/wiki/1-%E2%80%90-Vis%C3%A3o#objetivo-geral>
+# Objetivo Geral
 
 Desenvolver um software que auxilie a família na organização e no gerenciamento dos cuidados com um idoso, facilitando a comunicação entre os responsáveis e a divisão das tarefas relacionadas ao seu bem-estar. O sistema terá como finalidade centralizar informações importantes, como rotinas de cuidados, medicações, consultas médicas e compromissos, permitindo que todos os membros da família acompanhem e contribuam de forma colaborativa. Dessa forma, o software busca promover uma melhor coordenação das responsabilidades, reduzir esquecimentos ou falhas no cuidado e garantir maior segurança, qualidade de vida e atenção ao idoso.
 
