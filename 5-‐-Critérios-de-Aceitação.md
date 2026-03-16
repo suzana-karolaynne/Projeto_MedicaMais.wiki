@@ -78,7 +78,6 @@
 ### RF06 - Histórico de atividades
 **Requisito Relacionado:** [RF06 - Histórico de atividades](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
 
-*(Nota: Como você não tinha um CA para esse na sua lista, mantive os dois que criei para não deixar o requisito sem cobertura)*
 
 * **CA06.1: Atualização em tempo real (Happy Path)**
   * **Dado que** uma atividade (como tomar medicação ou ir à consulta) foi concluída
