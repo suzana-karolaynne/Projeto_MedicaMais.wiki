@@ -1,6 +1,5 @@
 # Critérios de Aceitação
 
-### RF01 - Cadastro do idoso
 **Requisito Relacionado:** [RF01 - Cadastro do idoso](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
 
 * **CA01.1: Cadastro do idoso (Happy Path)**
@@ -15,7 +14,6 @@
 
 ---
 
-### RF02 - Cadastro de usuários familiares
 **Requisito Relacionado:** [RF02 - Cadastro de usuários familiares](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
 
 * **CA02.1: Cadastro de familiar/cuidador (Happy Path)**
@@ -30,7 +28,6 @@
 
 ---
 
-### RF03 - Registro de medicação
 **Requisito Relacionado:** [RF03 - Registro de medicação](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
 
 * **CA03.1: Registro de medicação (Happy Path)**
@@ -45,7 +42,6 @@
 
 ---
 
-### RF04 - Agenda de consultas e compromissos
 **Requisito Relacionado:** [RF04 - Agenda de consultas e compromissos](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
 
 * **CA04.1: Registro de consulta (Happy Path)**
@@ -60,7 +56,6 @@
 
 ---
 
-### RF05 - Sistema de lembretes
 **Requisito Relacionado:** [RF05 - Sistema de lembretes](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
 
 * **CA05.1: Lembrete de medicação (Happy Path)**
@@ -75,7 +70,6 @@
 
 ---
 
-### RF06 - Histórico de atividades
 **Requisito Relacionado:** [RF06 - Histórico de atividades](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
 
 
