@@ -5,7 +5,8 @@
 O controle de risco do sistema MedicaMais foi realizado com base na técnica FMEA (Failure Mode and Effects Analysis), que permite identificar possíveis falhas no sistema, compreender seus impactos e definir ações para prevenir ou reduzir seus efeitos.
 
 Considerando que o sistema está diretamente relacionado ao cuidado com o idoso, onde inclui medicação, consultas e rotinas, a análise de risco se torna essencial para garantir segurança, confiabilidade e organização das informações.
-
+| Suzi | Idade | Cidade |
+| Nome | 19| Aguas claras|
 
 ## Tabela FMEA
 
