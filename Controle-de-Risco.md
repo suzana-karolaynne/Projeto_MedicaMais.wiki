@@ -1,1 +1,65 @@
-.
+# Controle de Risco
+
+## Introdução
+
+O controle de risco do sistema MedicaMais foi realizado com base na técnica FMEA (Failure Mode and Effects Analysis), que permite identificar possíveis falhas no sistema, compreender seus impactos e definir ações para prevenir ou reduzir seus efeitos.
+
+Considerando que o sistema está diretamente relacionado ao cuidado com o idoso, onde inclui medicação, consultas e rotinas, a análise de risco se torna essencial para garantir segurança, confiabilidade e organização das informações.
+
+
+## Tabela FMEA
+
+A seguir são apresentados alguns dos principais modos de falha identificados no sistema, levando em consideração situações reais de uso pelos familiares e cuidadores:
+
+| ID | Função | Modo de Falha | Efeito | Causa | Severidade (S) | Ocorrência (O) | Detecção (D) | RPN | Ação de Controle |
+|----|--------|--------------|--------|-------|----------------|----------------|--------------|-----|-----------------|
+| F1 | Cadastro do idoso | Cadastro realizado sem contato de emergência | Dificuldade em acionar ajuda em situações críticas | Usuário ignora campo obrigatório | 9 | 4 | 3 | 108 | Bloquear envio do formulário até preenchimento do campo e destacar visualmente |
+| F2 | Autenticação | Acesso ao sistema com credenciais incorretas aceitas | Exposição de dados sensíveis do idoso | Falha na validação de login | 10 | 2 | 4 | 80 | Implementar validação de credenciais com retorno de erro ao usuário |
+| F3 | Registro de medicação | Cadastro de medicamentos com horários conflitantes | Possível administração incorreta ou duplicada de medicamentos | Falta de verificação de conflito de horários | 9 | 5 | 5 | 225 | Exibir alerta ao detectar horários iguais ou próximos |
+| F4 | Sistema de lembretes | Lembrete de medicação não exibido no horário correto | Esquecimento da medicação, podendo comprometer a saúde do idoso | Falha no agendamento interno do sistema | 10 | 3 | 6 | 180 | Realizar testes de envio automático e registrar falhas de execução |
+| F5 | Agenda de consultas | Agendamento de consulta em data passada | Compromisso inválido registrado, causando confusão na agenda | Falta de validação de data | 7 | 4 | 3 | 84 | Impedir seleção de datas anteriores à atual no calendário |
+
+
+## Matriz FMEA
+
+A matriz abaixo apresenta uma visão geral dos riscos com base na Severidade e Ocorrência:
+
+| Severidade /Ocorrência | Baixa | Média | Alta |
+|------------------------|-------|-------|------|
+| Alta                   | F2    | F4    | F3   |
+| Média                  | F5    | F1    | -    |
+| Baixa                  | -     | -     | -    |
+
+---
+
+## Ações de Controle Baseadas em Testes
+
+As ações de controle foram definidas com base na criação de testes que simulam situações reais de falha no sistema.
+
+### TF1 – Cadastro sem contato de emergência
+- **Descrição:** Verificar se o sistema impede o cadastro do idoso sem o preenchimento do contato de emergência  
+- **Modo de Falha:** F1  
+
+### TF2 – Tentativa de login inválido
+- **Descrição:** Validar o comportamento do sistema ao inserir credenciais incorretas  
+- **Modo de Falha:** F2  
+
+### TF3 – Conflito de horários de medicação
+- **Descrição:** Testar o cadastro de medicamentos com horários iguais ou muito próximos  
+- **Modo de Falha:** F3  
+
+### TF4 – Falha no envio de lembrete
+- **Descrição:** Verificar se o sistema dispara corretamente notificações no horário programado  
+- **Modo de Falha:** F4  
+
+### TF5 – Seleção de data inválida na agenda
+- **Descrição:** Tentar cadastrar uma consulta em data anterior à atual  
+- **Modo de Falha:** F5  
+
+---
+
+## Considerações
+
+A análise realizada permitiu identificar pontos críticos do sistema que podem impactar diretamente o cuidado com o idoso. As ações de controle definidas buscam minimizar esses riscos por meio de validações e testes específicos.
+
+A estrutura adotada também facilita a expansão da análise, permitindo que novos modos de falha sejam adicionados conforme o desenvolvimento do sistema evolui.
