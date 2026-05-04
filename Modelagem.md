@@ -56,12 +56,12 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[TF18 - Proteção Contra Exclusão de Idoso com Histórico Ativo]]
 - [[TF19 - Tratamento de Queda de Conexão ao Confirmar Atividade]]
 - [[TF20 - Cancelamento em Cascata de Lembretes ao Excluir Medicação]]
-- [[TF21 Falha na Vinculacao de Perfis]]
-- [[TF22 Validacao de Fuso Horario]]
+- [[TF21 - Falha na Vinculacao de Perfis]]
+- [[TF22 - Validacao de Fuso Horario]]
 - [[TF23 Concorrencia na Confirmacao de Medicacao]]
 - [[TF24 Tentativa de Edicao por Usuario Somente Leitura]]
 - [[TF25 Resiliencia de Alertas no Boot]]
-- [[TF26 Resiliegdgfdgfdncia de Alertas no Boot]]
+- [[TF26 Registro de medicação]]
 
 ## Observação
 
