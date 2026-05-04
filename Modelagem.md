@@ -17,7 +17,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T5 - Lembretes]]
 - [[T6 - Validar campo emergência]]
 - [[T7 - Atualizar dados do familiar]]
-- [[T8 - Integridade da lista médica]]]
+- [[T8 - Integridade da lista médica]]
 - [[T9 - Filtro mensal da agenda]]
 - [[T10 - Registro em tempo real]]
 
