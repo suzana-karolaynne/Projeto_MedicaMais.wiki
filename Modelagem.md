@@ -49,7 +49,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[TF16 - Tratamento de E-mail Duplicado no Cadastro de Familiar]]
 - [[TF17 - Bloqueio de Agendamento Retroativo na Agenda]]
 - [[TF18 - Proteção Contra Exclusão de Idoso com Histórico Ativo]]
-- [[TF19 - Tratamento de Queda de Conexão ao Confirmar Atividade (Modo Offline)]]
+- [[TF19 - Tratamento de Queda de Conexão ao Confirmar Atividade]]
 - [[TF20 - Cancelamento em Cascata de Lembretes ao Excluir Medicação]]
 
 ## Observação
