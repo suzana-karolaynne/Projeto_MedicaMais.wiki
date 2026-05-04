@@ -27,15 +27,20 @@ A seguir são apresentados alguns dos principais modos de falha identificados no
 | F13 | Gestão de Acessos | Cuidador visualiza dados financeiros/pessoais da família | Quebra de privacidade e exposição de dados sensíveis | Configuração incorreta de permissões (ACL) | 7 | 2 | 6 | 84 | Aplicar máscara de dados e níveis de acesso distintos para Cuidadores e Familiares |
 | F14 | Registro de Bio-sinais | Cadastro de pressão arterial ou glicose com valores impossíveis | Alarme falso de emergência ou erro de triagem | Falha de validação de limite de campos numéricos | 8 | 5 | 3 | 120 | Implementar travas de valores mínimos e máximos (ex: Pressão > 30) |
 | F15 | Chat de Comunicação | Mensagem de emergência do cuidador não é entregue | Família não é avisada de uma intercorrência em tempo real | Falha na conexão com o socket/servidor de mensagens | 10 | 3 | 5 | 150 | Implementar confirmação de leitura e fallback para SMS/Push em caso de falha no chat |
+| F16 | Cadastro de familiar | Tentativa de cadastro com e-mail já existente | Duplicação de conta e erro de acesso | Falta de validação de unicidade no banco de dados | 7 | 3 | 3 | 63 | Validar unicidade do e-mail e exibir erro amigável |
+| F17 | Agenda de consultas | Agendamento retroativo não bloqueado | Inconsistência na agenda e no histórico de cuidados | Falta de restrição no calendário do frontend/backend | 7 | 4 | 2 | 56 | Bloquear seleção de data no passado e exibir alerta |
+| F18 | Gerenciamento de Perfil | Exclusão de idoso com histórico ativo | Perda irreversível de dados médicos vitais | Ausência de trava de exclusão com chave estrangeira ativa | 9 | 2 | 4 | 72 | Bloquear exclusão definitiva e sugerir inativação (arquivamento) |
+| F19 | Histórico de atividades | Falha de conexão ao confirmar cuidado | Perda do registro de administração de medicação | Falta de armazenamento local (cache) no app | 8 | 4 | 4 | 128 | Salvar confirmação localmente e sincronizar ao reconectar |
+| F20 | Sistema de lembretes | Manutenção de lembretes após exclusão do remédio | Alarme fantasma disparado, gerando confusão | Lembretes não são cancelados em cascata | 8 | 3 | 4 | 96 | Excluir/inativar gatilhos automaticamente ao deletar a medicação raiz |
 
 ## Matriz FMEA
 
-A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F15) com base na Severidade e Ocorrência:
+A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F20) com base na Severidade e Ocorrência:
 
 | Severidade / Ocorrência | Baixa | Média | Alta |
 |-------------------------|-------|-------|------|
-| **Alta** | F2, F8, F13 | F1, F4, F6, F9, F11, F12, F15 | F3, F7, F10, F14 |
-| **Média** | - | F5 | - |
+| **Alta** | F2, F8, F13, F18 | F1, F4, F6, F9, F11, F12, F15, F19, F20 | F3, F7, F10, F14 |
+| **Média** | - | F5, F16, F17 | - |
 | **Baixa** | - | - | - |
 
 ---
@@ -103,6 +108,26 @@ As ações de controle foram definidas com base na criação de testes que simul
 ### TF15 – Simulação de Falha de Conexão no Chat
 - **Descrição:** Simular queda de internet durante o envio de mensagem e verificar o alerta de erro no envio.
 - **Modo de Falha:** F15
+
+### TF16 – Tratamento de E-mail Duplicado no Cadastro de Familiar
+- **Descrição:** Validar a restrição do sistema ao tentar cadastrar um familiar utilizando um e-mail já existente.
+- **Modo de Falha:** F16
+
+### TF17 – Bloqueio de Agendamento Retroativo na Agenda
+- **Descrição:** Validar o impedimento de registrar compromissos com datas ou horários que já passaram.
+- **Modo de Falha:** F17
+
+### TF18 – Proteção Contra Exclusão de Idoso com Histórico Ativo
+- **Descrição:** Validar o bloqueio da exclusão de um perfil de idoso que já possui registros de atividades e cuidados associados.
+- **Modo de Falha:** F18
+
+### TF19 – Tratamento de Queda de Conexão ao Confirmar Atividade (Modo Offline)
+- **Descrição:** Validar a capacidade do sistema de armazenar dados localmente caso o dispositivo perca a internet no momento da confirmação de um cuidado.
+- **Modo de Falha:** F19
+
+### TF20 – Cancelamento em Cascata de Lembretes ao Excluir Medicação
+- **Descrição:** Validar se o sistema inativa corretamente todos os gatilhos de notificação futuros vinculados a um medicamento que foi removido.
+- **Modo de Falha:** F20
 
 ---
 
