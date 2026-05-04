@@ -34,7 +34,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[TF7 - Teste de carga e paginação]]
 - [[TF8 - Validação de tipo de arquivo]]
 - [[TF9 - Gatilho de notificação]]
-- [[[TF10 - Prioridade de push]]
+- [[TF10 - Prioridade de push]]
 
 
 
