@@ -26,6 +26,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T16 ‐ Atualização de Condições de Saúde no Perfil do Idoso]]
 - [[T17 - Edição de Horário de Medicação Contínua]]
 - [[T18 - Validação de Conflito de Horários na Agenda]]
+- [[T19 - Baixa de Lembrete e Registro no Histórico]]
 ## Testes de Controle de Falha
 
 - [[TF1 - Cadastro inválido]]
