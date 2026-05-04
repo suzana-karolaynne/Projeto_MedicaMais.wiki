@@ -28,7 +28,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T18 - Validação de Conflito de Horários na Agenda]]
 - [[T19 - Baixa de Lembrete e Registro no Histórico]]
 - [[T20 - Consulta Cronológica de Histórico por Data]]
-* [[T21 ‐ Vinculação de Cuidador Secundário]]
+* [[T21 - Vinculação de Cuidador Secundário]]
 * [[T22 - Edição de Consulta Médica]]
 * [[T23 - Filtro por Categoria no Histórico]]
 * [[T24 - Suspensão de Medicação Contínua]]
