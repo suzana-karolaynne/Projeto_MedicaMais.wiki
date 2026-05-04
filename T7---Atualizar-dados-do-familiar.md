@@ -1,22 +1,28 @@
-ID do Teste: T7 Tipo: Aceite
+ID do Teste:
+T7
 
-Requisito Relacionado: RF02 (Cadastro de usuários familiares)
+Tipo:
+Aceite
 
-Modo de Falha Relacionado: -
+Requisito Relacionado:
+R2 (RF02)
 
-Descrição: Verificar se a alteração de dados de contato de um familiar é persistida corretamente no banco de dados.
+Modo de Falha Relacionado:
+Descrição:
+Verificar se a alteração de dados de contato de um familiar é persistida corretamente no banco de dados.
 
-Pré-condições: Familiar já cadastrado no sistema.
+Pré-condições:
+Familiar já cadastrado no sistema.
 
 Passos:
 
-Acessar o perfil do familiar desejado.
+Acessar o perfil do familiar desejado
 
-Alterar o número de telefone ou e-mail.
+Alterar o número de telefone ou e-mail
 
-Clicar em "Atualizar dados".
+Clicar em "Atualizar dados"
 
-Resultado Esperado: O sistema deve confirmar a atualização e manter os novos dados após o recarregamento da página.
+Resultado Esperado:
+O sistema deve confirmar a atualização e manter os novos dados após o recarregamento da página.
 
 Feito por: Yago Alves
-
