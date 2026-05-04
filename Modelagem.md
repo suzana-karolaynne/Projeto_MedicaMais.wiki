@@ -46,6 +46,11 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[TF13 ‐ Tentativa de Acesso URL Proibida]]
 - [[TF14 ‐ Validação de Limites Numéricos]]
 - [[TF15 ‐ Simulação de Falha de Conexão no Chat]]
+- [[TF16 - Tratamento de E-mail Duplicado no Cadastro de Familiar]]
+- [[TF17 - Bloqueio de Agendamento Retroativo na Agenda]]
+- [[TF18 - Proteção Contra Exclusão de Idoso com Histórico Ativo]]
+- [[TF19 - Tratamento de Queda de Conexão ao Confirmar Atividade (Modo Offline)]]
+- [[TF20 - Cancelamento em Cascata de Lembretes ao Excluir Medicação]]
 
 ## Observação
 
