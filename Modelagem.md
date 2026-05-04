@@ -38,7 +38,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[TF10 - Prioridade de push]]
 - [[TF11 ‐ Alerta de Estoque Crítico]]
 - [[TF12 ‐ Relatório sem Dados]]
-- [[TF13 - Tentativa de Acesso URL Proibida]]
+- [[TF13 ‐ Tentativa de Acesso URL Proibida]]
 - [[TF14 - Validação de Limites Numéricos]]
 - [[TF15 - Simulação de Falha de Conexão no Chat]]
 
