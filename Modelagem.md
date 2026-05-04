@@ -19,10 +19,10 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T9 - Filtro mensal da agenda]]
 - [[T10 - Registro em tempo real]]
 - [[T11 ‐ Baixa de Estoque Automática]]
-- [[T12 - Geração de Relatório Semanal]]
-- [[T13 - Restrição de Perfil]]
-- [[T14 - Registro de Sinais Vitais]]
-- [[T15 - Envio de Mensagem no Chat]]
+- [[T12 ‐ Geração de Relatório Semanal]]
+- [[T13 ‐ Restrição de Perfil]]
+- [[T14 ‐ Registro de Sinais Vitais]]
+- [[T15 ‐ Envio de Mensagem no Chat]]
 
 ## Testes de Controle de Falha
 
