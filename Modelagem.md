@@ -23,6 +23,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T13 ‐ Restrição de Perfil]]
 - [[T14 ‐ Registro de Sinais Vitais]]
 - [[T15 ‐ Envio de Mensagem no Chat]]
+- [[T16 ‐ Atualização de Condições de Saúde no Perfil do Idoso]]
 
 ## Testes de Controle de Falha
 
