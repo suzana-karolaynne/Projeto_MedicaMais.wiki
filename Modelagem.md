@@ -24,7 +24,7 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T14 ‐ Registro de Sinais Vitais]]
 - [[T15 ‐ Envio de Mensagem no Chat]]
 - [[T16 ‐ Atualização de Condições de Saúde no Perfil do Idoso]]
-
+- [[T17 - Edição de Horário de Medicação Contínua]]
 ## Testes de Controle de Falha
 
 - [[TF1 - Cadastro inválido]]
