@@ -23,4 +23,4 @@ Passos:
 Resultado Esperado:
 O sistema deve exibir um alerta visual claro (pop-up, notificação ou badge) informando que o estoque do medicamento atingiu o nível crítico.
 
-Feito por: [Seu Nome]
+Feito por: Riquelme Coutinho
