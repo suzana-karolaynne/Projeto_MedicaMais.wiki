@@ -21,7 +21,7 @@ A seguir são apresentados alguns dos principais modos de falha identificados no
 | F7 | Registro de medicação | Lentidão crítica no carregamento da listagem | Usuário não consegue visualizar os remédios a tempo (timeout) | Consulta ao banco de dados sem paginação ou índices adequados | 7 | 5 | 3 | 105 | Implementar paginação no backend e indexação em colunas de data e ID |
 | F8 | Cadastro do idoso | Upload de arquivos maliciosos ou scripts no campo de foto | Comprometimento da segurança do servidor e dos dados de outros usuários | Falta de validação de extensão e MIME type no upload | 10 | 2 | 5 | 100 | Validar extensões (ex: .jpg, .png) e processar imagens via buffer seguro |
 | F9 | Agenda de consultas | Alteração de consulta confirmada sem aviso aos envolvidos | Desencontro do idoso com o médico/cuidador | Falta de gatilho (trigger) de notificação na rota de update da agenda | 8 | 4 | 4 | 128 | Implementar serviço automático de notificação ao detectar mudança de status ou data |
-| F10 | Sistema de lembretes | Notificação de remédio ignorada pelo sistema operacional | Idoso não recebe o alerta e perde a dose do medicamento | Lembrete enviado sem prioridade máxima no payload de push | 10 | 5 | 7 | 350 | Configurar prioridade "High" no serviço de push e tratar permissões de bateria |
+| F10 | Sistema de lembretes | Notificação de remédio ignorada pelo sistema operacional | Idoso não recebe o alerta e perde a dose do medicamento | Lembrete enviado sem prioridade máxima no payload de push | 10 | 5 | 7 | 350 | Configurar prioridade "Alta" no serviço de push e tratar permissões de bateria |
 
 
 ## Matriz FMEA
