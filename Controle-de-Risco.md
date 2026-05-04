@@ -6,7 +6,6 @@ O controle de risco do sistema MedicaMais foi realizado com base na técnica FME
 
 Considerando que o sistema está diretamente relacionado ao cuidado com o idoso, onde inclui medicação, consultas e rotinas, a análise de risco se torna essencial para garantir segurança, confiabilidade e organização das informações.
 
-
 ## Tabela FMEA
 
 A seguir são apresentados alguns dos principais modos de falha identificados no sistema, levando em consideração situações reais de uso pelos familiares e cuidadores:
@@ -17,7 +16,8 @@ A seguir são apresentados alguns dos principais modos de falha identificados no
 | F2 | Autenticação | Acesso ao sistema com credenciais incorretas aceitas | Exposição de dados sensíveis do idoso | Falha na validação de login | 10 | 2 | 4 | 80 | Implementar validação de credenciais com retorno de erro ao usuário |
 | F3 | Registro de medicação | Cadastro de medicamentos com horários conflitantes | Possível administração incorreta ou duplicada de medicamentos | Falta de verificação de conflito de horários | 9 | 5 | 5 | 225 | Exibir alerta ao detectar horários iguais ou próximos |
 | F4 | Sistema de lembretes | Lembrete de medicação não exibido no horário correto | Esquecimento da medicação, podendo comprometer a saúde do idoso | Falha no agendamento interno do sistema | 10 | 3 | 6 | 180 | Realizar testes de envio automático e registrar falhas de execução |
-| F5 | Agenda de consultas | Agendamento de consulta em data passada | Compromisso inválido registrado, causando confusão na agenda | Falta de validação de data | 7 | 4 | 3 | 84 | Impedir seleção de datas anteriores à atual no calendário || F6 | Histórico de atividades | Logs de cuidados ficam órfãos ou inacessíveis | Perda de rastreabilidade sobre quem realizou a atividade | Deleção física de usuário (cuidador) sem tratar chaves estrangeiras | 8 | 3 | 4 | 96 | Implementar soft delete ou manter o registro com a etiqueta "Usuário Removido" |
+| F5 | Agenda de consultas | Agendamento de consulta em data passada | Compromisso inválido registrado, causando confusão na agenda | Falta de validação de data | 7 | 4 | 3 | 84 | Impedir seleção de datas anteriores à atual no calendário |
+| F6 | Histórico de atividades | Logs de cuidados ficam órfãos ou inacessíveis | Perda de rastreabilidade sobre quem realizou a atividade | Deleção física de usuário (cuidador) sem tratar chaves estrangeiras | 8 | 3 | 4 | 96 | Implementar soft delete ou manter o registro com a etiqueta "Usuário Removido" |
 | F7 | Registro de medicação | Lentidão crítica no carregamento da listagem | Usuário não consegue visualizar os remédios a tempo (timeout) | Consulta ao banco de dados sem paginação ou índices adequados | 7 | 5 | 3 | 105 | Implementar paginação no backend e indexação em colunas de data e ID |
 | F8 | Cadastro do idoso | Upload de arquivos maliciosos ou scripts no campo de foto | Comprometimento da segurança do servidor e dos dados de outros usuários | Falta de validação de extensão e MIME type no upload | 10 | 2 | 5 | 100 | Validar extensões (ex: .jpg, .png) e processar imagens via buffer seguro |
 | F9 | Agenda de consultas | Alteração de consulta confirmada sem aviso aos envolvidos | Desencontro do idoso com o médico/cuidador | Falta de gatilho (trigger) de notificação na rota de update da agenda | 8 | 4 | 4 | 128 | Implementar serviço automático de notificação ao detectar mudança de status ou data |
@@ -28,16 +28,15 @@ A seguir são apresentados alguns dos principais modos de falha identificados no
 | F14 | Registro de Bio-sinais | Cadastro de pressão arterial ou glicose com valores impossíveis | Alarme falso de emergência ou erro de triagem | Falha de validação de limite de campos numéricos | 8 | 5 | 3 | 120 | Implementar travas de valores mínimos e máximos (ex: Pressão > 30) |
 | F15 | Chat de Comunicação | Mensagem de emergência do cuidador não é entregue | Família não é avisada de uma intercorrência em tempo real | Falha na conexão com o socket/servidor de mensagens | 10 | 3 | 5 | 150 | Implementar confirmação de leitura e fallback para SMS/Push em caso de falha no chat |
 
-
 ## Matriz FMEA
 
-A matriz abaixo apresenta uma visão geral dos riscos com base na Severidade e Ocorrência:
+A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F15) com base na Severidade e Ocorrência:
 
-| Severidade /Ocorrência | Baixa | Média | Alta |
-|------------------------|-------|-------|------|
-| Alta                   | F2    | F4    | F3   |
-| Média                  | F5    | F1    | -    |
-| Baixa                  | -     | -     | -    |
+| Severidade / Ocorrência | Baixa | Média | Alta |
+|-------------------------|-------|-------|------|
+| **Alta** | F2, F8, F13 | F1, F4, F6, F9, F11, F12, F15 | F3, F7, F10, F14 |
+| **Média** | - | F5 | - |
+| **Baixa** | - | - | - |
 
 ---
 
@@ -46,24 +45,64 @@ A matriz abaixo apresenta uma visão geral dos riscos com base na Severidade e O
 As ações de controle foram definidas com base na criação de testes que simulam situações reais de falha no sistema.
 
 ### TF1 – Cadastro sem contato de emergência
-- **Descrição:** Verificar se o sistema impede o cadastro do idoso sem o preenchimento do contato de emergência  
+- **Descrição:** Verificar se o sistema impede o cadastro do idoso sem o preenchimento do contato de emergência.
 - **Modo de Falha:** F1  
 
 ### TF2 – Tentativa de login inválido
-- **Descrição:** Validar o comportamento do sistema ao inserir credenciais incorretas  
+- **Descrição:** Validar o comportamento do sistema ao inserir credenciais incorretas.
 - **Modo de Falha:** F2  
 
 ### TF3 – Conflito de horários de medicação
-- **Descrição:** Testar o cadastro de medicamentos com horários iguais ou muito próximos  
+- **Descrição:** Testar o cadastro de medicamentos com horários iguais ou muito próximos.
 - **Modo de Falha:** F3  
 
 ### TF4 – Falha no envio de lembrete
-- **Descrição:** Verificar se o sistema dispara corretamente notificações no horário programado  
+- **Descrição:** Verificar se o sistema dispara corretamente notificações no horário programado.
 - **Modo de Falha:** F4  
 
 ### TF5 – Seleção de data inválida na agenda
-- **Descrição:** Tentar cadastrar uma consulta em data anterior à atual  
+- **Descrição:** Tentar cadastrar uma consulta em data anterior à atual.
 - **Modo de Falha:** F5  
+
+### TF6 – Exclusão de Cuidador com Histórico
+- **Descrição:** Verificar se o sistema impede a exclusão de um cuidador com registros e aplica soft delete.
+- **Modo de Falha:** F6  
+
+### TF7 – Timeout na Listagem de Medicação
+- **Descrição:** Validar o tempo de carregamento e a paginação da listagem de remédios.
+- **Modo de Falha:** F7  
+
+### TF8 – Upload de Arquivo Malicioso
+- **Descrição:** Tentar enviar um arquivo executável (.exe) no campo de foto do perfil.
+- **Modo de Falha:** F8  
+
+### TF9 – Alteração de Consulta sem Notificação
+- **Descrição:** Alterar a data de uma consulta confirmada e verificar se o alerta automático é disparado.
+- **Modo de Falha:** F9  
+
+### TF10 – Prioridade de Push Notification
+- **Descrição:** Simular envio de lembrete com dispositivo em modo de economia de energia.
+- **Modo de Falha:** F10  
+
+### TF11 – Alerta de Estoque Crítico
+- **Descrição:** Tentar administrar um remédio cujo estoque atinja 5 unidades e verificar se o alerta é exibido.
+- **Modo de Falha:** F11
+
+### TF12 – Relatório sem Dados
+- **Descrição:** Tentar gerar um relatório de um idoso sem registros no período e verificar a mensagem de erro amigável.
+- **Modo de Falha:** F12
+
+### TF13 – Tentativa de Acesso URL Proibida
+- **Descrição:** Forçar o acesso a uma página administrativa com perfil de Cuidador e validar o bloqueio.
+- **Modo de Falha:** F13
+
+### TF14 – Validação de Limites Numéricos
+- **Descrição:** Tentar cadastrar valores vitais impossíveis (ex: frequência cardíaca 999) e verificar o bloqueio.
+- **Modo de Falha:** F14
+
+### TF15 – Simulação de Falha de Conexão no Chat
+- **Descrição:** Simular queda de internet durante o envio de mensagem e verificar o alerta de erro no envio.
+- **Modo de Falha:** F15
 
 ---
 
