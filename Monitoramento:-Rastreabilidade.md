@@ -22,20 +22,30 @@ Para organização da matriz, foram adotadas as seguintes identificações:
 
 A tabela abaixo apresenta a relação entre testes, requisitos e modos de falha:
 
-| Teste | R1 | R2 | R3 | R4 | R5 | R6 | F1 | F2 | F3 | F4 | F5 |
-|------|----|----|----|----|----|----|----|----|----|----|----|
-| T1   | A  | -  | -  | -  | -  | -  | -  | -  | -  | -  | -  |
-| T2   | -  | A  | -  | -  | -  | -  | -  | -  | -  | -  | -  |
-| T3   | -  | -  | A  | -  | -  | -  | -  | -  | -  | -  | -  |
-| T4   | -  | -  | -  | A  | -  | -  | -  | -  | -  | -  | -  |
-| T5   | -  | -  | -  | -  | A  | -  | -  | -  | -  | -  | -  |
-| TF1  | A  | -  | -  | -  | -  | -  | A  | -  | -  | -  | -  |
-| TF2  | -  | A  | -  | -  | -  | -  | -  | A  | -  | -  | -  |
-| TF3  | -  | -  | A  | -  | -  | -  | -  | -  | A  | -  | -  |
-| TF4  | -  | -  | -  | A  | -  | -  | -  | -  | -  | A  | -  |
-| TF5  | -  | -  | -  | -  | A  | -  | -  | -  | -  | -  | A  |
+Teste | R1 | R2 | R3 | R4 | R5 | R6 | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+T1 | A | - | - | - | - | - | - | - | - | - | - | - | - | - | - | -
+T2 | - | A | - | - | - | - | - | - | - | - | - | - | - | - | - | -
+T3 | - | - | A | - | - | - | - | - | - | - | - | - | - | - | - | -
+T4 | - | - | - | A | - | - | - | - | - | - | - | - | - | - | - | -
+T5 | - | - | - | - | A | - | - | - | - | - | - | - | - | - | - | -
+T6 | A | - | - | - | - | - | - | - | - | - | - | - | - | - | - | -
+T7 | - | A | - | - | - | - | - | - | - | - | - | - | - | - | - | -
+T8 | - | - | A | - | - | - | - | - | - | - | - | - | - | - | - | -
+T9 | - | - | - | A | - | - | - | - | - | - | - | - | - | - | - | -
+T10 | - | - | - | - | - | A | - | - | - | - | - | - | - | - | - | -
+TF1 | A | - | - | - | - | - | A | - | - | - | - | - | - | - | - | -
+TF2 | - | A | - | - | - | - | - | A | - | - | - | - | - | - | - | -
+TF3 | - | - | A | - | - | - | - | - | A | - | - | - | - | - | - | -
+TF4 | - | - | - | A | - | - | - | - | - | A | - | - | - | - | - | -
+TF5 | - | - | - | - | A | - | - | - | - | - | A | - | - | - | - | -
+TF6 | - | - | - | - | - | A | - | - | - | - | - | A | - | - | - | -
+TF7 | - | - | A | - | - | - | - | - | - | - | - | - | A | - | - | -
+TF8 | A | - | - | - | - | - | - | - | - | - | - | - | - | A | - | -
+TF9 | - | - | - | A | - | - | - | - | - | - | - | - | - | - | A | -
+TF10 | - | - | - | - | A | - | - | - | - | - | - | - | - | - | - | A
 
----
+
 
 ## Legenda
 
@@ -47,9 +57,6 @@ A tabela abaixo apresenta a relação entre testes, requisitos e modos de falha:
 - -: Não se aplica  
 
 
-## Observação sobre Cobertura
-
-O requisito R6 (Histórico de atividades) ainda não possui testes associados nesta etapa, pois sua implementação será realizada por outro integrante do grupo, mantendo a divisão de responsabilidades definida.(Depois de feito deve ser apagada essa observação)
 
 ---
 
