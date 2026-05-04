@@ -27,6 +27,8 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T17 - Edição de Horário de Medicação Contínua]]
 - [[T18 - Validação de Conflito de Horários na Agenda]]
 - [[T19 - Baixa de Lembrete e Registro no Histórico]]
+- [[T20 - Consulta Cronológica de Histórico por Data]]
+
 ## Testes de Controle de Falha
 
 - [[TF1 - Cadastro inválido]]
