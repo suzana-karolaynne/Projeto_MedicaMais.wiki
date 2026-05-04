@@ -32,14 +32,19 @@ A seguir são apresentados alguns dos principais modos de falha identificados no
 | F18 | Gerenciamento de Perfil | Exclusão de idoso com histórico ativo | Perda irreversível de dados médicos vitais | Ausência de trava de exclusão com chave estrangeira ativa | 9 | 2 | 4 | 72 | Bloquear exclusão definitiva e sugerir inativação (arquivamento) |
 | F19 | Histórico de atividades | Falha de conexão ao confirmar cuidado | Perda do registro de administração de medicação | Falta de armazenamento local (cache) no app | 8 | 4 | 4 | 128 | Salvar confirmação localmente e sincronizar ao reconectar |
 | F20 | Sistema de lembretes | Manutenção de lembretes após exclusão do remédio | Alarme fantasma disparado, gerando confusão | Lembretes não são cancelados em cascata | 8 | 3 | 4 | 96 | Excluir/inativar gatilhos automaticamente ao deletar a medicação raiz |
+| F21 | Cadastro de usuários familiares | Cuidador cadastrado sem visualização do perfil do idoso | Cuidador fica impossibilitado de acessar a agenda e acompanhar as rotinas | Falha na gravação da tabela associativa de vínculo cuidador-idoso no banco de dados | 8 | 4 | 3 | 96 | Garantir transação atômica (rollback) no cadastro caso a vinculação falhe |
+| F22 | Sistema de lembretes | Disparo do alerta em fuso horário incorreto | Administração do medicamento na hora errada caso haja viagem ou mudança de região | Falta de normalização do horário para UTC antes de salvar no banco | 9 | 3 | 4 | 108 | Padronizar salvamento de datas em UTC e converter no frontend |
+| F23 | Histórico de atividades | Dupla confirmação de uma mesma dose de medicação | Risco grave de superdosagem se dois cuidadores marcarem juntos | Ausência de controle de concorrência para requisições simultâneas | 10 | 4 | 5 | 200 | Implementar trava de concorrência e validar status antes da confirmação |
+| F24 | Registro de medicação | Edição de dosagem feita por usuário com nível apenas de leitura | Alteração incorreta do tratamento, prejudicando a saúde do paciente | Validação da permissão do usuário feita apenas no frontend (API Bypass) | 9 | 2 | 6 | 108 | Validar os tokens e níveis de permissão (ACL) nos middlewares das rotas |
+| F25 | Sistema de lembretes | Alerta não recuperado após o celular ser desligado/descarregado | Idoso fica sem a medicação pois o lembrete pendente não tocou no reinício | Falta de serviço (broadcast receiver) para reavaliar alarmes no boot | 10 | 5 | 6 | 300 | Registrar um serviço em background para reescalonar alarmes após o boot |
 
 ## Matriz FMEA
 
-A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F20) com base na Severidade e Ocorrência:
+A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F25) com base na Severidade e Ocorrência:
 
 | Severidade / Ocorrência | Baixa | Média | Alta |
 |-------------------------|-------|-------|------|
-| **Alta** | F2, F8, F13, F18 | F1, F4, F6, F9, F11, F12, F15, F19, F20 | F3, F7, F10, F14 |
+| **Alta** | F2, F8, F13, F18, F24 | F1, F4, F6, F9, F11, F12, F15, F19, F20, F21, F22, F23 | F3, F7, F10, F14, F25 |
 | **Média** | - | F5, F16, F17 | - |
 | **Baixa** | - | - | - |
 
@@ -128,6 +133,26 @@ As ações de controle foram definidas com base na criação de testes que simul
 ### TF20 – Cancelamento em Cascata de Lembretes ao Excluir Medicação
 - **Descrição:** Validar se o sistema inativa corretamente todos os gatilhos de notificação futuros vinculados a um medicamento que foi removido.
 - **Modo de Falha:** F20
+
+### TF21 – Falha na Vinculação de Perfis
+- **Descrição:** Simular falha na etapa do banco de dados ao gravar o vínculo e verificar se o cadastro do cuidador sofre rollback para não ficar isolado.
+- **Modo de Falha:** F21
+
+### TF22 – Validação de Fuso Horário
+- **Descrição:** Alterar o fuso horário do dispositivo e verificar se o lembrete de medicação toca no momento exato e sincronizado com o servidor.
+- **Modo de Falha:** F22
+
+### TF23 – Concorrência na Confirmação de Medicação
+- **Descrição:** Enviar duas requisições simultâneas de confirmação da mesma dose e verificar se o sistema bloqueia a segunda requisição, evitando duplicidade.
+- **Modo de Falha:** F23
+
+### TF24 – Tentativa de Edição por Usuário Somente Leitura (API Bypass)
+- **Descrição:** Enviar requisição direta para a API de medicação usando um token de usuário sem permissão de edição e verificar se o backend bloqueia a ação.
+- **Modo de Falha:** F24
+
+### TF25 – Resiliência de Alertas no Reboot
+- **Descrição:** Agendar um lembrete, reiniciar o dispositivo móvel, e verificar se o sistema operacional reescalona e dispara o alerta corretamente após o boot.
+- **Modo de Falha:** F25
 
 ---
 
