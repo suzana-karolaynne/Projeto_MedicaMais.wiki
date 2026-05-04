@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body>
+<!--StartFragment--><html><head></head><body><h3 data-path-to-node="4" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">7 - Matriz de Rastreabilidade de Testes</h3><p data-path-to-node="5" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Esta tabela demonstra a rastreabilidade bidirecional entre os <b data-path-to-node="5" data-index-in-node="62" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Requisitos Funcionais (RF)</b> do sistema, seus <b data-path-to-node="5" data-index-in-node="106" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Critérios de Aceitação (CA)</b> e os <b data-path-to-node="5" data-index-in-node="139" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Casos de Teste (CT)</b>.</p>
 Código RF | Descrição do Requisito | Critérios de Aceitação (CA) | Casos de Teste (CT) | Status da Validação
 -- | -- | -- | -- | --
 RF01 | Cadastro do idoso | CA01.1, CA01.2 | T1, T6, TF1, TF8 | ⚪ Pendente
