@@ -15,6 +15,11 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[T3 - Registro de medicação]]
 - [[T4 - Agenda]]
 - [[T5 - Lembretes]]
+- [[T6 - Validar campo emergência]]
+- [[T7 - Atualizar dados do familiar]]
+- [[T8 - Integridade da lista médica]]]
+- [[T9 - Filtro mensal da agenda]]
+- [[T10 - Registro em tempo real]]
 
 
 
@@ -25,6 +30,11 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[TF3 - Medicação incorreta]]
 - [[TF4 - Falha de notificação]]
 - [[TF5 - Data inválida]]
+- [[TF6 - Bloqueio de campo vazio]]
+- [[TF7 - Teste de carga e paginação]]
+- [[TF8 - Validação de tipo de arquivo]]
+- [[TF9 - Gatilho de notificação]]
+- [[[TF10 - Prioridade de push]]
 
 
 
