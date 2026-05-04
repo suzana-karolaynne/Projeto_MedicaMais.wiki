@@ -36,7 +36,17 @@ A seguir são apresentados alguns dos principais modos de falha identificados no
 | F22 | Sistema de lembretes | Disparo do alerta em fuso horário incorreto | Administração do medicamento na hora errada caso haja viagem ou mudança de região | Falta de normalização do horário para UTC antes de salvar no banco | 9 | 3 | 4 | 108 | Padronizar salvamento de datas em UTC e converter no frontend |
 | F23 | Histórico de atividades | Dupla confirmação de uma mesma dose de medicação | Risco grave de superdosagem se dois cuidadores marcarem juntos | Ausência de controle de concorrência para requisições simultâneas | 10 | 4 | 5 | 200 | Implementar trava de concorrência e validar status antes da confirmação |
 | F24 | Registro de medicação | Edição de dosagem feita por usuário com nível apenas de leitura | Alteração incorreta do tratamento, prejudicando a saúde do paciente | Validação da permissão do usuário feita apenas no frontend (API Bypass) | 9 | 2 | 6 | 108 | Validar os tokens e níveis de permissão (ACL) nos middlewares das rotas |
-| F25 | Sistema de lembretes | Alerta não recuperado após o celular ser desligado/descarregado | Idoso fica sem a medicação pois o lembrete pendente não tocou no reinício | Falta de serviço (broadcast receiver) para reavaliar alarmes no boot | 10 | 5 | 6 | 300 | Registrar um serviço em background para reescalonar alarmes após o boot |
+| F25 | Sistema de lembretes | Alerta não recuperado após o celular ser desligado/descarregado | Idoso fica sem a medicação pois o lembrete pendente não tocou no reinício | Falta de serviço (broadcast receiver) para reavaliar alarmes no boot | 10 | 5 | 6 | 300 | Registrar um serviço em background para reescalonar alarmes após o boot |ID | Função | Modo de Falha | Efeito | Causa | Severidade (S) | Ocorrência (O) | Detecção (D) | RPN | Ação de Controle
+-- | -- | -- | -- | -- | -- | -- | -- | -- | --
+F26 | Registro de medicação | Seleção de unidade de medida incorreta (ex: gotas em vez de ml) | Administração de dosagem errada, gerando risco à saúde | Interface ambígua ou erro de seleção do usuário | 10 | 3 | 4 | 120 | Implementar ícones visuais distintos e confirmação de unidade para doses líquidas
+F27 | Registro de medicação | Interação medicamentosa não detectada pelo sistema | Reação adversa grave por mistura de substâncias incompatíveis | Ausência de cruzamento de dados entre medicamentos cadastrados | 10 | 2 | 6 | 120 | Implementar alerta automático ao detectar cadastro de remédios com interação conhecida
+F28 | Registro de medicação | Falha na leitura de dados via Scanner/OCR | Cadastro de nome ou dosagem errada no perfil do idoso | Baixa qualidade da câmera ou iluminação inadequada na bula | 8 | 4 | 3 | 96 | Validar dados lidos com banco de dados oficial e exigir revisão manual antes de salvar
+F29 | Sistema de lembretes | Disparo de alerta em fuso horário incorreto após viagem | Medicação administrada fora da janela terapêutica correta | O sistema não sincroniza o offset do fuso horário local com o servidor | 9 | 3 | 4 | 108 | Normalizar horários em UTC e disparar alerta de "ajuste de fuso" ao detectar mudança
+F30 | Gestão de Dados | Falha na sincronização de dados com a nuvem | Perda de registros históricos de medicação e consultas | Queda de conexão persistente ou erro no token de autenticação | 9 | 2 | 5 | 90 | Implementar fila de sincronização (offline-first) com aviso de "Dados pendentes"
+
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 ## Matriz FMEA
 
