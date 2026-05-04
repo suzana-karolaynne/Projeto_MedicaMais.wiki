@@ -1,9 +1,6 @@
 ID do Teste:
 T19
 
-Título:
-Baixa de Lembrete e Registro no Histórico
-
 Tipo:
 Aceite
 
