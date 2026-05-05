@@ -24,4 +24,8 @@ Usuário autenticado no sistema.
 ### Resultado Esperado:
 O sistema deve cadastrar o idoso com sucesso e exibir as informações registradas.
 
+### Técnica de Teste:
+Partição de Equivalência
+
+
 Feito por: Suzana Silva
