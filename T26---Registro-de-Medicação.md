@@ -1,20 +1,14 @@
-***ID do Teste*:** T26
+ID do Teste: T26
 
-Objetivo: Garantir que o sistema aceite e exiba corretamente unidades de medida específicas para medicamentos líquidos.
+Objetivo: Validar o registro de medicação com unidade de medida específica.
 
+Requisito Relacionado: RF03 (Registro de Medicação)
 
-**Requisito Relacionado**: R3 (Registro de Medicação)   
+Passos:
+1. Acessar a aba "Adicionar Medicamento".
+2. Preencher o nome do remédio.
+3. Selecionar a unidade "Gotas".
+4. Informar a dose (ex: 20).
+5. Clicar em "Salvar".
 
-**Passos:**
-
-Acessar a aba "Adicionar Medicamento".
-
-Preencher o nome do remédio.
-
-No seletor de unidade, escolher a opção "Gotas".
-
-Definir a dose (ex: 20) e clicar em "Salvar".
-
-Resultado Esperado: O medicamento deve ser listado no card principal exibindo claramente a unidade "20 Gotas".
-
-Feito por: Micael Silva
+Resultado Esperado: O medicamento deve ser exibido corretamente com a dose "20 Gotas".
