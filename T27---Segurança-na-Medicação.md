@@ -1,19 +1,14 @@
-**ID do Teste:** T27
+ID do Teste: T27
 
-Objetivo: Validar a exibição de informações de segurança e bula simplificada para o cuidador.
+Objetivo: Validar a exibição de informações de segurança de um medicamento.
 
+Requisito Relacionado: RF03 (Registro de Medicação)
 
-**Requisito Relacionado:** R3 (Segurança na Medicação)   
+Passos:
+1. Acessar a lista de medicamentos cadastrados.
+2. Selecionar um medicamento.
+3. Clicar na opção "Informações de Segurança".
 
-**Passos:**
-
-Acessar a lista de "Meus Medicamentos".
-
-Clicar em um medicamento já cadastrado.
-
-Selecionar a opção "Informações de Segurança" ou ícone de "Bula".
-
-Resultado Esperado: O sistema deve exibir de forma legível as contraindicações e cuidados principais daquela substância.
-
+Resultado Esperado: O sistema deve exibir informações como contraindicações e cuidados de uso de forma clara.
 
 Feito por: Micael Silva
