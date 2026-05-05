@@ -23,4 +23,7 @@ Medicamento cadastrado com horário definido.
 ### Resultado Esperado:
 O sistema deve exibir um lembrete no horário definido.
 
+### Técnica de Teste:
+Tabela de Decisão
+
 Feito por: Suzana Silva
