@@ -22,7 +22,7 @@ Dois cuidadores autenticados e visualizando a mesma tarefa de medicação.
 
 **Resultado Esperado:** 
 Apenas a primeira requisição deve ser aceita; a segunda deve retornar um erro informando que a dose já foi registrada.
-### Técnica de Teste:
-Análise de Valor de Borda
+Técnica de Teste:
+Teste de Concorrência
 
 Feito por: Mateus Torres
