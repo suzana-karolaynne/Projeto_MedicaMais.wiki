@@ -5,7 +5,7 @@ Objetivo: Validar a exibição de informações de segurança e bula simplificad
 
 **Requisito Relacionado:** R3 (Segurança na Medicação)   
 
-Passos:
+**Passos:**
 
 Acessar a lista de "Meus Medicamentos".
 
