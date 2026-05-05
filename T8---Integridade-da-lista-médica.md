@@ -22,4 +22,7 @@ Comparar os dados exibidos (nome, dosagem, frequência) com os dados de origem
 Resultado Esperado:
 A interface deve exibir todos os campos de forma clara e sem truncamento de informações.
 
+Técnica de Teste:
+Partição de Equivalência.
+
 Feito por: Yago Alves
