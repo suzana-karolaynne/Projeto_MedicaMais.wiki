@@ -45,14 +45,18 @@ F30 | Gestão de Dados | Falha na sincronização de dados com a nuvem | Perda d
 
 ## Matriz FMEA
 
-A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F25) com base na Severidade e Ocorrência:
+## Matriz FMEA
 
-| Severidade / Ocorrência | Baixa | Média | Alta |
-|-------------------------|-------|-------|------|
-| **Alta** | F2, F8, F13, F18, F24 | F1, F4, F6, F9, F11, F12, F15, F19, F20, F21, F22, F23 | F3, F7, F10, F14, F25 |
-| **Média** | - | F5, F16, F17 | - |
-| **Baixa** | - | - | - |
+A matriz abaixo apresenta uma visão geral dos riscos mapeados (F1 a F25), considerando:
 
+- Severidade: Baixa (1–3), Média (4–6), Alta (7–10)
+- Ocorrência: Baixa (1–3), Média (4–6), Alta (7–10)
+
+| Severidade \ Ocorrência | Baixa (1–3) | Média (4–6) | Alta (7–10) |
+|------------------------|------------|------------|------------|
+| **Alta (7–10)**        | F2, F8, F13, F18, F24 | F1, F4, F6, F9, F11, F12, F15, F19, F20, F21, F22, F23 | F3, F7, F10, F14, F25 |
+| **Média (4–6)**        | - | F5, F16, F17 | - |
+| **Baixa (1–3)**        | - | - | - |
 ---
 
 ## Ações de Controle Baseadas em Testes
