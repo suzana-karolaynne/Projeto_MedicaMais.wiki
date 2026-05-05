@@ -23,4 +23,7 @@ Medicamento com horário definido.
 ### Resultado Esperado:
 Caso o lembrete não seja exibido, o sistema deve registrar a falha ou permitir reconfiguração.
 
+### Técnica de Teste:
+Tabela de Decisão
+
 Feito por: Suzana Silva
