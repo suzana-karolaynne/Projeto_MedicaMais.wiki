@@ -24,4 +24,7 @@ Usuário responsável autenticado.
 ### Resultado Esperado:
 O sistema deve registrar o novo usuário e permitir seu acesso.
 
+### Técnica de Teste:
+Partição de Equivalência
+
 Feito por: Suzana Silva
