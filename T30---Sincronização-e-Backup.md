@@ -1,10 +1,11 @@
-ID_do Teste: T30
+**ID_do Teste: T30**
+
 Objetivo: Validar a recuperação total de dados e histórico ao realizar login em um novo dispositivo.
 
 
-Requisito Relacionado: R8 (Sincronização e Backup)   
+**Requisito Relacionado:** R8 (Sincronização e Backup)   
 
-Passos:
+**Passos:**
 
 Realizar o logout da conta atual.
 
