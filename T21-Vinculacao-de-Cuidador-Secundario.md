@@ -23,5 +23,8 @@ Perfil do idoso já cadastrado e usuário principal (familiar) autenticado no si
 
 **Resultado Esperado:**
 O sistema deve permitir o acesso do cuidador secundário ao perfil do idoso, compartilhando corretamente a agenda, rotina de medicamentos e histórico.
+### Técnica de Teste:
+Tabela de Decisão
+
 
 Feito por: Mateus Torres
