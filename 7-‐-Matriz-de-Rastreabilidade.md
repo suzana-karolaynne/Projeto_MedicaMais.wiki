@@ -2,7 +2,6 @@
 | Código RF | Descrição do Requisito | Critérios de Aceitação (CA) | Casos de Teste (CT) | Status da Validação |
 | :--- | :--- | :--- | :--- | :--- |
 Código RF | Descrição do Requisito | Critérios de Aceitação (CA) | Casos de Teste (CT) | Status da Validação
--- | -- | -- | -- | --
 RF01 | Cadastro do idoso | CA01.1, CA01.2 | T1, T6, T16, TF1, TF8, TF18 | ⚪ Pendente
 RF02 | Cadastro de usuários familiares | CA02.1, CA02.2 | T2, T7, TF2, TF16 | ⚪ Pendente
 RF03 | Registro de medicação | CA03.1, CA03.2 | T3, T8, T17, TF3, TF7, TF20 | ⚪ Pendente
