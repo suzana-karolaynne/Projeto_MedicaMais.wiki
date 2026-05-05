@@ -23,5 +23,7 @@ Consulta médica já agendada no sistema e usuário autenticado com permissão d
 
 **Resultado Esperado:**
 O sistema deve atualizar a consulta para a nova data e horário, exibindo-a corretamente no calendário e atualizando os lembretes vinculados a ela.
+### Técnica de Teste:
+Análise de Valor de Borda
 
 Feito por: Mateus Torres
