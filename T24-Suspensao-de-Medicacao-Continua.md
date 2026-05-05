@@ -23,5 +23,8 @@ Medicamento de uso contínuo cadastrado e ativo na rotina, com usuário autentic
 
 **Resultado Esperado:**
 O sistema deve remover o medicamento da lista de medicações ativas e cessar os próximos lembretes, mantendo os registros anteriores salvos no histórico.
+### Técnica de Teste:
+Tabela de Decisão
+
 
 Feito por: Mateus Torres
