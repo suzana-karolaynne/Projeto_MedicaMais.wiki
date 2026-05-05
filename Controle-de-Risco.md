@@ -43,9 +43,6 @@ F28 | Registro de medicação | Falha na leitura de dados via Scanner/OCR | Cada
 F29 | Sistema de lembretes | Disparo de alerta em fuso horário incorreto após viagem | Medicação administrada fora da janela terapêutica correta | O sistema não sincroniza o offset do fuso horário local com o servidor | 9 | 3 | 4 | 108 | Normalizar horários em UTC e disparar alerta de "ajuste de fuso" ao detectar mudança
 F30 | Gestão de Dados | Falha na sincronização de dados com a nuvem | Perda de registros históricos de medicação e consultas | Queda de conexão persistente ou erro no token de autenticação | 9 | 2 | 5 | 90 | Implementar fila de sincronização (offline-first) com aviso de "Dados pendentes"
 
-</body></html><!--EndFragment-->
-</body>
-</html>
 ## Matriz FMEA
 
 A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F25) com base na Severidade e Ocorrência:
