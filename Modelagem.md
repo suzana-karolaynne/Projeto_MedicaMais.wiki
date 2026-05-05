@@ -61,7 +61,11 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 - [[TF23 Concorrencia na Confirmacao de Medicacao]]
 - [[TF24 Tentativa de Edicao por Usuario Somente Leitura]]
 - [[TF25 Resiliencia de Alertas no Boot]]
-- [[TF26 Registro de medicação]]
+- [[TF26 - Validação de Unidade de Medida]]
+- [[TF27 - Teste de Alerta de Interação Medicamentosa]]
+- [[TF28 - Erro de Captura de OCR]]
+- [[TF29 - Tratamento de Permissão Negada (Câmera)]]
+- [[TF30 - Integridade de Exportação de Dados]]
 
 ## Observação
 
