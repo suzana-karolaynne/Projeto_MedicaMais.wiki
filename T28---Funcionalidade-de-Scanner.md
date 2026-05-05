@@ -5,7 +5,7 @@ Objetivo: Verificar o preenchimento automático de campos através do escaneamen
 
 **Requisito Relacionado:** R6 (Funcionalidade de Scanner)   
 
-_Passos:_
+**Passos**
 
 Iniciar o cadastro de um novo medicamento.
 
