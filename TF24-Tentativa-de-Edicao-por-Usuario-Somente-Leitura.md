@@ -23,4 +23,7 @@ Usuário logado com perfil de "Leitura" e ferramenta de requisição externa (Po
 **Resultado Esperado:** 
 O servidor deve retornar erro "403 Forbidden", impedindo a alteração dos dados.
 
+### Técnica de Teste:
+Partição de Equivalência
+
 Feito por: Mateus Torres
