@@ -23,4 +23,7 @@ Selecionar um mês específico no filtro superior
 Resultado Esperado:
 O sistema deve listar apenas os compromissos pertencentes ao mês selecionado.
 
+Técnica de Teste:
+Tabela de Decisão.
+
 Feito por: Yago Alves
