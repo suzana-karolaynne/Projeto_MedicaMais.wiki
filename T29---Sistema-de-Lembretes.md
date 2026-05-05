@@ -1,10 +1,11 @@
-ID do Teste: T29
+**ID do Teste:** T29
+
 Objetivo: Garantir que o sistema ajuste os lembretes automaticamente conforme o horário local do dispositivo (Fuso Horário).
 
 
-Requisito Relacionado: R5 (Sistema de Lembretes)   
+**Requisito Relacionado:** R5 (Sistema de Lembretes)   
 
-Passos:
+**Passos:**
 
 Configurar um lembrete de medicação.
 
