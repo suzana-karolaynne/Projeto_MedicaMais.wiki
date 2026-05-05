@@ -24,4 +24,7 @@ Idoso cadastrado.
 ### Resultado Esperado:
 O sistema deve exibir alerta informando possível conflito de horários.
 
+### Técnica de Teste:
+Tabela de Decisão
+
 Feito por: Suzana Silva
