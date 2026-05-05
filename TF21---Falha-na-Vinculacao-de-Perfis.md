@@ -13,5 +13,7 @@ Pré-condições: Perfil do idoso já cadastrado e usuário principal (familiar)
 Passos:
 
 Acessar a área de gestão de familiares/cuidadores. Clicar na opção de convidar/adicionar um novo cuidador e preencher os dados solicitados. Confirmar a vinculação. Efetuar login com a conta do cuidador secundário recém-vinculado. Resultado Esperado: O sistema deve permitir o acesso do cuidador secundário ao perfil do idoso, compartilhando corretamente a agenda, rotina de medicamentos e histórico.
+### Técnica de Teste:
+Tabela de Decisão
 
 Feito por: Mateus Torres
