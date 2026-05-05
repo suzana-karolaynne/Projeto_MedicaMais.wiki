@@ -25,4 +25,7 @@ Aguardar o horário estipulado com o aplicativo em segundo plano
 Resultado Esperado:
 O lembrete deve ser exibido com prioridade máxima, garantindo que o idoso receba o alerta no horário correto.
 
+Técnica de Teste:
+Partição de Equivalência.
+
 Feito por: Yago Alves
