@@ -23,4 +23,7 @@ Abrir imediatamente a tela de "Histórico de atividades"
 Resultado Esperado:
 A atividade deve aparecer no topo da lista com o horário de registro correto.
 
+Técnica de Teste:
+Tabela de Decisão.
+
 Feito por: Yago Alves
