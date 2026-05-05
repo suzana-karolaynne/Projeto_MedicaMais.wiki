@@ -22,5 +22,8 @@ Lembretes pendentes configurados no dispositivo.
 
 **Resultado Esperado:** 
 O serviço de background deve reescalonar todos os lembretes pendentes assim que o sistema carregar.
+### Técnica de Teste:
+Tabela de Decisão
+
 
 Feito por: Mateus Torres
