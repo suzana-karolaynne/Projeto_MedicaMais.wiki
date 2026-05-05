@@ -24,4 +24,7 @@ Usuário autenticado.
 ### Resultado Esperado:
 A consulta deve ser exibida corretamente na agenda do sistema.
 
+### Técnica de Teste:
+Análise de Valor de Borda
+
 Feito por: Suzana Silva
