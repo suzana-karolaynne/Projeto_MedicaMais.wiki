@@ -24,4 +24,7 @@ Idoso previamente cadastrado no sistema.
 ### Resultado Esperado:
 O sistema deve registrar o medicamento e exibi-lo na lista de cuidados.
 
+### Técnica de Teste:
+Tabela de Decisão
+
 Feito por: Suzana Silva 
