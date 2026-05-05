@@ -33,6 +33,11 @@ Os testes estão divididos entre testes de aceite e testes de controle de falha,
 * [[T23 Filtro por Categoria no Historico]]
 * [[T24 Suspensao de Medicacao Continua]]
 * [[T25 Exibicao da Tela Inicial]]
+- [[T26 - Registro de Medicação]]
+- [[T27 - Segurança na Medicação]]
+- [[T28 - Funcionalidade de Scanner]]
+- [[T29 - Sistema de Lembretes]]
+- [[T30 - Sincronização e Backup]]
 
 ## Testes de Controle de Falha
 
