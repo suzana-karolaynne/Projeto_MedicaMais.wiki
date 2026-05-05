@@ -25,4 +25,7 @@ Medir o tempo de carregamento da página
 Resultado Esperado:
 A página deve carregar via paginação em menos de 2 segundos, sem gerar gargalos no servidor PostgreSQL.
 
+Técnica de Teste:
+Análise de Valor de Borda.
+
 Feito por: Yago Alves
