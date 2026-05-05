@@ -3,7 +3,7 @@
 Objetivo: Verificar o preenchimento automático de campos através do escaneamento do código de barras da medicação.
 
 
-**Requisito Relacionado:** R6 (Funcionalidade de Scanner)   
+Requisito Relacionado: RF03 (Registro de Medicação)   
 
 **Passos**:
 
