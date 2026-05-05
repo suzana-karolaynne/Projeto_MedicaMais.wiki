@@ -24,4 +24,7 @@ Clicar em "Atualizar dados"
 Resultado Esperado:
 O sistema deve confirmar a atualização e manter os novos dados após o recarregamento da página.
 
+Técnica de Teste:
+Tabela de Decisão.
+
 Feito por: Yago Alves
