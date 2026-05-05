@@ -18,14 +18,14 @@ Facilitar a comunicação entre familiares e cuidadores, reduzir falhas no cuida
 
 A documentação do projeto está organizada nas seguintes seções:
 
-- [[1 - Visão do Projeto]]
-- [[2 - Regras de Negócio]]
-- [[3 - Histórias de Usuário]]
-- [[4 - Requisitos]]
-- [[5 - Critérios de Aceitação]]
-- [[6 - Plano de Qualidade - ISO 25010]]
-- [[7 - Matriz de Rastreabilidade]]
-- [[8 - Análise e Controle de Risco de Produto]]
+- [1 - Visão do Projeto](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/1-%E2%80%90-Vis%C3%A3o)
+- [2 - Regras de Negócio](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/2-%E2%80%90-Regras-de-Neg%C3%B3cio)
+- [3 - Histórias de Usuário](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/3-%E2%80%90-Hist%C3%B3rias-de-Usu%C3%A1rio)
+- [4 - Requisitos](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/4-%E2%80%90-Requisitos)
+- [5 - Critérios de Aceitação](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/5-%E2%80%90-Crit%C3%A9rios-de-Aceita%C3%A7%C3%A3o)
+- [6 - Plano de Qualidade - ISO 25010](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/6-%E2%80%90-Plano-de-Qualidade-%E2%80%90-ISO-25010)
+- [7 - Matriz de Rastreabilidade](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/7-%E2%80%90-Matriz-de-Rastreabilidade)
+- [8 - Análise e Controle de Risco de Produto](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/8-%E2%80%90-An%C3%A1lise-e-Controle-de-Risco-de-Produto)
 ---
 
 ##  Equipe
