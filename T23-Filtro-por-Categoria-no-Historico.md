@@ -22,5 +22,8 @@ Histórico de atividades contendo registros mistos (ex: medicações, consultas 
 
 **Resultado Esperado:**
 O sistema deve exibir na tela apenas as atividades relacionadas à administração de medicamentos, ocultando corretamente as outras categorias do histórico.
+### Técnica de Teste:
+Partição de Equivalência
+
 
 Feito por: Mateus Torres
