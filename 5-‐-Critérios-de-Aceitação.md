@@ -1,84 +1,85 @@
-# Critérios de Aceitação
+## Critérios de Aceitação
 
-**Requisito Relacionado:** [RF01 - Cadastro do idoso](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
+### Introdução
 
-* **CA01.1: Cadastro do idoso (Happy Path)**
-  * **Dado que** o usuário esteja logado no sistema
-  * **Quando** preencher as informações do idoso e confirmar o cadastro
-  * **Então** os dados do idoso devem ser registrados e exibidos no sistema.
+Os critérios de aceitação definem as condições necessárias para validar cada requisito funcional do sistema.
 
-* **CA01.2: Validação de campos obrigatórios vazios (Exceção)**
-  * **Dado que** o usuário está na tela de "Cadastro de Idoso"
-  * **Quando** ele tenta salvar deixando o campo "Contato de Emergência" em branco
-  * **Então** o sistema deve impedir o cadastro, destacar o campo em vermelho e exibir a mensagem "O contato de emergência é obrigatório".
-
----
-
-**Requisito Relacionado:** [RF02 - Cadastro de usuários familiares](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
-
-* **CA02.1: Cadastro de familiar/cuidador (Happy Path)**
-  * **Dado que** um responsável esteja acessando o sistema
-  * **Quando** cadastrar um novo familiar ou cuidador
-  * **Então** o novo usuário deve ser registrado e ter acesso ao sistema.
-
-* **CA02.2: Validação de formato de e-mail (Prevenção de Erro)**
-  * **Dado que** o usuário está preenchendo os dados do familiar
-  * **Quando** ele insere um e-mail sem o caractere "@" (ex: `joaogmail.com`) e tenta avançar
-  * **Então** o botão de salvar deve permanecer inativo e um aviso "Insira um e-mail válido" deve aparecer.
-
----
-
-**Requisito Relacionado:** [RF03 - Registro de medicação](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
-
-* **CA03.1: Registro de medicação (Happy Path)**
-  * **Dado que** o idoso esteja cadastrado no sistema
-  * **Quando** o usuário registrar um medicamento com horário de administração
-  * **Então** a medicação deve ser salva e exibida na lista de cuidados.
-
-* **CA03.2: Conflito de horários (Regra de Negócio)**
-  * **Dado que** o cuidador está registrando um novo medicamento
-  * **Quando** ele tenta cadastrar o mesmo horário de um medicamento que possui restrição de interação medicamentosa
-  * **Então** o sistema deve emitir um alerta visual informando: "Atenção: verifique se estes medicamentos podem ser tomados juntos."
-
----
-
-**Requisito Relacionado:** [RF04 - Agenda de consultas e compromissos](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
-
-* **CA04.1: Registro de consulta (Happy Path)**
-  * **Dado que** o usuário esteja acessando a agenda
-  * **Quando** registrar uma consulta médica com data e horário
-  * **Então** o compromisso deve aparecer na agenda do sistema.
-
-* **CA04.2: Bloqueio de datas passadas (Regra de Negócio)**
-  * **Dado que** o usuário tenta adicionar um novo compromisso
-  * **Quando** ele seleciona uma data no calendário que já passou (ex: ontem)
-  * **Então** o sistema não deve permitir a seleção e deve exibir a mensagem "Não é possível agendar compromissos no passado".
-
----
-
-**Requisito Relacionado:** [RF05 - Sistema de lembretes](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
-
-* **CA05.1: Lembrete de medicação (Happy Path)**
-  * **Dado que** exista um medicamento cadastrado com horário definido
-  * **Quando** chegar o horário programado
-  * **Então** um lembrete deve ser exibido ao usuário.
-
-* **CA05.2: Confirmação de leitura do lembrete (Alternativo)**
-  * **Dado que** o lembrete de medicação está sendo exibido na tela
-  * **Quando** o idoso ou familiar clica no botão "Já tomei" ou "Confirmar"
-  * **Então** o alerta deve parar e o sistema deve registrar a ação.
-
----
-
-**Requisito Relacionado:** [RF06 - Histórico de atividades](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
+Foram descritos utilizando o padrão BDD (Dado, Quando, Então), garantindo clareza e rastreabilidade com os testes.
 
 
-* **CA06.1: Atualização em tempo real (Happy Path)**
-  * **Dado que** uma atividade (como tomar medicação ou ir à consulta) foi concluída
-  * **Quando** o usuário acessar a aba "Histórico de Atividades"
-  * **Então** ele deve ver o registro da ação atualizado no sistema.
+### Requisito Relacionado: [RF01 - Cadastro do idoso](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos) 
 
-* **CA06.2: Filtro de histórico (Busca)**
-  * **Dado que** o usuário está na tela de Histórico
-  * **Quando** ele aplica o filtro "Apenas Consultas Médicas"
-  * **Então** a lista deve ser atualizada para ocultar medicamentos e mostrar apenas as consultas realizadas.
+**CA01.1: Cadastro do idoso (Caminho Principal)**  
+Dado que o usuário esteja logado no sistema  
+Quando preencher as informações do idoso e confirmar o cadastro  
+Então os dados do idoso devem ser registrados e exibidos no sistema  
+
+**CA01.2: Campos obrigatórios (Exceção)**  
+Dado que o usuário está na tela de cadastro  
+Quando tentar salvar sem preencher o contato de emergência  
+Então o sistema deve impedir o cadastro e exibir mensagem de erro  
+
+
+### Requisito Relacionado: [RF02 - Cadastro de usuários familiares](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
+
+**CA02.1: Cadastro de familiar/cuidador (Caminho Principal)**  
+Dado que um responsável esteja acessando o sistema  
+Quando cadastrar um novo familiar ou cuidador  
+Então o usuário deve ser registrado com sucesso  
+
+**CA02.2: Validação de e-mail (Regra de Negócio)**  
+Dado que o usuário está preenchendo os dados  
+Quando inserir um e-mail inválido  
+Então o sistema deve impedir o avanço e exibir mensagem de erro  
+
+
+### Requisito Relacionado: [RF03 - Registro de medicação](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
+
+**CA03.1: Registro de medicação (Caminho Principal)**  
+Dado que o idoso esteja cadastrado  
+Quando o usuário registrar um medicamento com horário  
+Então a medicação deve ser salva no sistema  
+
+**CA03.2: Conflito de horários (Regra de Negócio)**  
+Dado que o usuário está cadastrando um medicamento  
+Quando inserir um horário já utilizado  
+Então o sistema deve exibir alerta de possível conflito  
+
+
+### Requisito Relacionado: [RF04 - Agenda de consultas e compromissos](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
+
+**CA04.1: Registro de consulta (Caminho Principal)**  
+Dado que o usuário esteja acessando a agenda  
+Quando registrar uma consulta com data e horário  
+Então o compromisso deve ser registrado  
+
+**CA04.2: Bloqueio de datas passadas (Exceção)**  
+Dado que o usuário tenta cadastrar um compromisso  
+Quando selecionar uma data passada  
+Então o sistema deve impedir a ação  
+
+
+### Requisito Relacionado: [RF05 - Sistema de lembretes](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
+
+**CA05.1: Lembrete de medicação (Caminho Principal)**  
+Dado que exista um medicamento cadastrado  
+Quando chegar o horário definido  
+Então o sistema deve exibir um lembrete  
+
+**CA05.2: Confirmação do lembrete (Fluxo Alternativo)**  
+Dado que o lembrete está sendo exibido  
+Quando o usuário confirmar  
+Então o sistema deve registrar a ação  
+
+
+### Requisito Relacionado: [RF06 - Histórico de atividades](https://github.com/suzana-karolaynne/Projeto_EduGuard/wiki/4-‐-Requisitos)
+
+**CA06.1: Atualização do histórico (Caminho Principal)**  
+Dado que uma atividade foi concluída  
+Quando o usuário acessar o histórico  
+Então o registro deve ser exibido  
+
+**CA06.2: Filtro de histórico (Regra de Negócio)**  
+Dado que o usuário está na tela de histórico  
+Quando aplicar um filtro  
+Então o sistema deve exibir apenas os dados correspondentes  
