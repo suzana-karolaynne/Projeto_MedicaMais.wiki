@@ -6,6 +6,38 @@ Esta página tem como objetivo organizar e centralizar o acesso aos casos de tes
 
 Os testes estão divididos entre testes de aceite e testes de controle de falha, conforme definido no modelo de caso de teste.
 
+Técnicas de Teste Utilizadas
+
+Para a construção dos casos de teste, foram utilizadas técnicas de teste de caixa preta:
+
+*  Partição de Equivalência
+
+Consiste em dividir os dados de entrada em grupos válidos e inválidos, reduzindo a quantidade de testes necessários sem perder cobertura.
+
+*  Análise de Valor de Borda
+
+Foca nos limites dos dados de entrada, onde há maior probabilidade de erro (ex: mínimo, máximo, antes e depois do limite).
+
+*  Tabela de Decisão
+
+Utilizada para representar regras de negócio complexas, combinando condições e ações possíveis do sistema.
+
+Organização dos Casos de Teste
+
+Os testes foram organizados da seguinte forma:
+
+Testes de Aceite → relacionados aos requisitos (R#)
+Testes de Falha → relacionados aos modos de falha (F#)
+
+Cada teste possui uma página individual documentada conforme o modelo definido.
+
+Modelo de Caso de Teste
+
+Todos os testes seguem um padrão definido pelo grupo.
+
+ Acesse o modelo aqui:
+[[Modelo de Caso de Teste]]
+
 ## Testes de Aceite
 
 - [[T1 - Cadastro do idoso]]
