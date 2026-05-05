@@ -1,8 +1,9 @@
-*ID do Teste*: T26
+***ID do Teste*:** T26
+
 Objetivo: Garantir que o sistema aceite e exiba corretamente unidades de medida específicas para medicamentos líquidos.
 
 
-Requisito Relacionado: R3 (Registro de Medicação)   
+**Requisito Relacionado**: R3 (Registro de Medicação)   
 
 Passos:
 
