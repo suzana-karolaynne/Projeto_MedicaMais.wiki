@@ -24,4 +24,7 @@ Usuário na tela de cadastro.
 ### Resultado Esperado:
 O sistema deve bloquear o cadastro e exibir mensagem de erro destacando o campo obrigatório.
 
+### Técnica de Teste:
+Partição de Equivalência
+
 Feito por: Suzana Silva
