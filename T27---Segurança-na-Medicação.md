@@ -1,8 +1,9 @@
-ID do Teste: T27
+**ID do Teste:** T27
+
 Objetivo: Validar a exibição de informações de segurança e bula simplificada para o cuidador.
 
 
-Requisito Relacionado: R3 (Segurança na Medicação)   
+**Requisito Relacionado:** R3 (Segurança na Medicação)   
 
 Passos:
 
@@ -15,4 +16,4 @@ Selecionar a opção "Informações de Segurança" ou ícone de "Bula".
 Resultado Esperado: O sistema deve exibir de forma legível as contraindicações e cuidados principais daquela substância.
 
 
-Feito por: Micael silva
+Feito por: Micael Silva
