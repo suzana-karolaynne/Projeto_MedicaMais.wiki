@@ -12,9 +12,9 @@ Essa abordagem permite acompanhar a cobertura dos testes, identificar possíveis
 Para organização da matriz, foram adotadas as seguintes identificações:
 
 - Requisitos: R1 a R6 (referentes aos RF01 a RF06)
-- Modos de Falha: F1 a F
-- Testes de Aceite: T1 a T
-- Testes de Controle de Falha: TF1 a TF
+- Modos de Falha: F1 a F30
+- Testes de Aceite: T1 a T30
+- Testes de Controle de Falha: TF1 a TF30
 
 ---
 
