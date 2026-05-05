@@ -25,4 +25,7 @@ Tentar realizar o upload
 Resultado Esperado:
 O sistema deve rejeitar o arquivo no back-end e exibir uma mensagem de erro sobre formato inválido.
 
+Técnica de Teste:
+Partição de Equivalência.
+
 Feito por: Yago Alves
