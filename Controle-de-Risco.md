@@ -58,6 +58,7 @@ A matriz abaixo apresenta uma visão geral dos riscos mapeados (F1 a F25), consi
 | **Média (4–6)**        | - | F5, F16, F17 | - |
 | **Baixa (1–3)**        | - | - | - |
 ---
+Os modos de falha com maior RPN (ex: F10, F23 e F25) foram priorizados para implementação de testes e ações corretivas, por apresentarem maior risco ao sistema e ao usuário final.
 
 ## Ações de Controle Baseadas em Testes
 
