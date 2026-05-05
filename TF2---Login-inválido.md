@@ -23,4 +23,7 @@ Usuário na tela de login.
 ### Resultado Esperado:
 O sistema deve negar o acesso e exibir mensagem de erro.
 
+### Técnica de Teste:
+Partição de Equivalência
+
 Feito por: Suzana Silva
