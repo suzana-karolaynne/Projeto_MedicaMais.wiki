@@ -23,4 +23,7 @@ Usuário na tela de agenda.
 ### Resultado Esperado:
 O sistema deve impedir o cadastro e exibir mensagem informando data inválida.
 
+### Técnica de Teste:
+Análise de Valor de Borda
+
 Feito por: Suzana Silva
