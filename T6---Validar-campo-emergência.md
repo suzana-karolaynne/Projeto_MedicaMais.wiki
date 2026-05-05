@@ -20,4 +20,7 @@ Tentar confirmar o cadastro.
 
 Resultado Esperado: O sistema deve impedir o registro e exibir uma mensagem de erro indicando a obrigatoriedade do campo.
 
+Técnica de Teste:
+Partição de Equivalência.
+
 Feito por: Yago Alves
