@@ -1,52 +1,67 @@
-# Plano de Qualidade - Projeto Ajuda Idoso (ISO/IEC 25010)
+## Plano de Qualidade - Projeto MedicaMais (ISO/IEC 25010)
 
-## 1. Atributos de Qualidade Relevantes
-Identificamos os pilares críticos para garantir a segurança do idoso e a facilidade de uso pelos familiares:
+### Introdução
 
-* **Adequação Funcional:** Garante que o software realize o gerenciamento de remédios e rotinas sem falhas.
-* **Usabilidade & Acessibilidade:** Crucial para que familiares e cuidadores (de diferentes idades) operem o sistema sem erros cognitivos.
-* **Segurança (Confidencialidade):** Proteção rigorosa dos dados sensíveis e históricos médicos do idoso (em conformidade com a **LGPD**).
-* **Confiabilidade:** O sistema deve estar sempre disponível, visto que esquecimentos de medicação podem gerar riscos à vida.
-* **Manutenibilidade:** Facilidade de atualizar o código para novos requisitos médicos ou correções de bugs.
+Este plano de qualidade tem como objetivo definir os atributos, métricas e métodos de validação que serão utilizados para garantir a qualidade do sistema MedicaMais, com base no modelo de qualidade ISO/IEC 25010.
 
----
+Considerando que o sistema atua diretamente no cuidado com o idoso, foram priorizados atributos que garantem segurança, confiabilidade e facilidade de uso.
 
-## 2. Metas Quantitativas e Métricas
 
-Definimos os critérios de sucesso através de métricas objetivas para garantir a qualidade do software:
+
+### 1. Atributos de Qualidade Relevantes
+
+Os principais atributos considerados são:
+
+- **Adequação Funcional**: Garante que o sistema atenda corretamente aos requisitos definidos.
+- **Usabilidade e Acessibilidade**: Permite que usuários de diferentes perfis utilizem o sistema com facilidade.
+- **Segurança (Confidencialidade)**: Protege dados sensíveis conforme a LGPD.
+- **Confiabilidade**: Garante disponibilidade contínua do sistema.
+- **Manutenibilidade**: Facilita correções e evolução do sistema.
+
+
+
+### 2. Metas Quantitativas e Métricas
 
 | Atributo (ISO 25010) | Métrica | Meta (Critério de Aceite) |
-| :--- | :--- | :--- |
-| **Funcionalidade** | Taxa de sucesso nos Casos de Teste | 100% dos requisitos (RF01 a RF06) aprovados. |
-| **Usabilidade** | Escala SUS (System Usability Scale) | Pontuação mínima de 75 (Interface intuitiva). |
-| **Acessibilidade** | Validação WCAG 2.1 (Nível AA) | 100% de conformidade em cores e fontes. |
-| **Performance** | Tempo de resposta da API (Latência) | Média inferior a 500ms por requisição. |
-| **Segurança** | Controle de Acesso e Vulnerabilidades | Zero falhas críticas e conformidade com LGPD. |
-| **Qualidade de Código** | Cobertura de Testes (Code Coverage) | Mínimo de 80% das linhas de código testadas. |
+|----------------------|--------|----------------------------|
+| Adequação Funcional | Taxa de sucesso nos testes | 100% dos requisitos (RF01 a RF06) aprovados |
+| Usabilidade | Escala SUS | Pontuação mínima de 75 |
+| Acessibilidade | WCAG 2.1 (Nível AA) | 100% de conformidade |
+| Performance | Tempo de resposta da API | Média inferior a 500ms |
+| Segurança | Controle de acesso | Zero falhas críticas |
+| Manutenibilidade | Cobertura de testes | Mínimo de 80% |
 
----
 
-## 3. Metodologia de Validação e Ferramentas
 
-Para garantir o cumprimento das metas, utilizaremos o seguinte *stack* técnico:
+### 3. Metodologia de Validação e Ferramentas
 
-* **Validação de Código:**
-    * **Jest/PyTest:** Testes unitários para lógica de agendamento e alertas.
-    * **SonarCloud/ESLint:** Análise estática para evitar débitos técnicos e *bugs* estruturais.
-* **Validação de Interface e Acessibilidade:**
-    * **Lighthouse/Axe DevTools:** Auditoria automática de acessibilidade e performance web.
-    * **Testes de Percurso Cognitivo:** Simulação de uso pelas personas (ex: Cuidador registrando remédio).
-* **Validação de Integração:**
-    * **Postman/Insomnia:** Testes automatizados das rotas de API.
-* **Procedimento de CI/CD:** Integração contínua via **GitHub Actions**, onde cada *Pull Request* só é aprovado se passar em todos os testes automatizados.
+#### Validação de Código
+- Jest / PyTest → Testes unitários  
+- SonarCloud / ESLint → Análise estática  
 
----
+#### Validação de Interface e Acessibilidade
+- Lighthouse / Axe DevTools → Auditoria automática  
+- Testes de percurso cognitivo → Simulação de uso real  
 
-## 4. Validação em Cenário Profissional (Não Viáveis no Projeto)
+#### Validação de Integração
+- Postman / Insomnia → Testes de API  
 
-Em um ambiente corporativo real, aplicaríamos os seguintes métodos avançados:
+#### Integração Contínua
+- GitHub Actions → Execução automática de testes em cada Pull Request  
 
-1.  **Auditoria de Conformidade LGPD:** Contratação de consultoria jurídica e técnica para validar o tratamento de dados de saúde (dados sensíveis), garantindo o direito ao esquecimento e proteção total contra vazamentos.
-2.  **Testes de Estresse (Stress Testing):** Uso de **K6** ou **JMeter** para garantir que o sistema não trave caso milhares de famílias acessem os lembretes simultaneamente.
-3.  **Monitoramento em Tempo Real (APM):** Implementação de ferramentas como **Datadog** ou **New Relic** para monitorar a saúde do sistema em produção.
-4.  **Pentest (Teste de Intrusão):** Simulação de ataques cibernéticos para garantir que os dados médicos do idoso não sejam expostos por falhas no servidor.
+
+
+### 4. Validação em Cenário Profissional
+
+Em um ambiente corporativo, seriam aplicadas práticas adicionais:
+
+- Auditoria de conformidade com a LGPD  
+- Testes de estresse (K6 / JMeter)  
+- Monitoramento em tempo real (Datadog / New Relic)  
+- Testes de intrusão (Pentest)  
+
+
+
+### Considerações Finais
+
+A aplicação das práticas descritas garante que o sistema atenda aos padrões de qualidade exigidos, reduzindo riscos e aumentando a confiabilidade do produto final.
