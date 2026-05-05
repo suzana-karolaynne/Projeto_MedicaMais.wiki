@@ -39,6 +39,9 @@ Condições necessárias antes da execução do teste.
 ### Resultado Esperado:
 Comportamento esperado do sistema após a execução do teste.
 
+### Técnica de Teste:
+Tipo de teste ideal
+
 ## Orientações
 
 - Cada teste deve ser criado em uma página separada na Wiki  
@@ -75,3 +78,6 @@ Usuário autenticado no sistema.
 
 ### Resultado Esperado:
 O sistema deve cadastrar o idoso com sucesso e exibir os dados.
+
+### Técnica de Teste:
+Partição de Equivalência
