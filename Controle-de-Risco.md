@@ -46,7 +46,6 @@ F30 | Gestão de Dados | Falha na sincronização de dados com a nuvem | Perda d
 </body></html><!--EndFragment-->
 </body>
 </html>
-
 ## Matriz FMEA
 
 A matriz abaixo apresenta uma visão geral de todos os riscos mapeados (F1 a F25) com base na Severidade e Ocorrência:
@@ -163,7 +162,6 @@ As ações de controle foram definidas com base na criação de testes que simul
 - **Descrição:** Agendar um lembrete, reiniciar o dispositivo móvel, e verificar se o sistema operacional reescalona e dispara o alerta corretamente após o boot.
 - **Modo de Falha:** F25
 
----
 
 ## Considerações
 
