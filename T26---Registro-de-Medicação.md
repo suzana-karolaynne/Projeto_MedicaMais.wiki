@@ -5,7 +5,7 @@ Objetivo: Garantir que o sistema aceite e exiba corretamente unidades de medida 
 
 **Requisito Relacionado**: R3 (Registro de Medicação)   
 
-Passos:
+**Passos:**
 
 Acessar a aba "Adicionar Medicamento".
 
@@ -17,4 +17,4 @@ Definir a dose (ex: 20) e clicar em "Salvar".
 
 Resultado Esperado: O medicamento deve ser listado no card principal exibindo claramente a unidade "20 Gotas".
 
-Feito por: Micael silva
+Feito por: Micael Silva
