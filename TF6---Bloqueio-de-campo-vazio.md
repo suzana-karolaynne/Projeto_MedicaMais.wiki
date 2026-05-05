@@ -25,4 +25,7 @@ Acessar o histórico de atividades vinculadas a esse cuidador
 Resultado Esperado:
 O sistema deve exibir a atividade com a etiqueta "Usuário Removido", garantindo que o log não seja perdido no banco de dados.
 
+Técnica de Teste:
+Partição de Equivalência.
+
 Feito por: Yago Alves
