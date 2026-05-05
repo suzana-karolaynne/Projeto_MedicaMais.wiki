@@ -22,5 +22,8 @@ Múltiplos lembretes (medicações e consultas) agendados para o dia atual e usu
 
 **Resultado Esperado:**
 O sistema deve carregar o painel inicial exibindo todos os lembretes do dia ordenados corretamente (do horário mais próximo ao mais distante), proporcionando uma visão rápida da rotina de cuidados.
+### Técnica de Teste:
+Partição de Equivalência
+
 
 Feito por: Mateus Torres
