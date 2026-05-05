@@ -25,4 +25,7 @@ Verificar se o sistema gerou a notificação de divergência para os envolvidos
 Resultado Esperado:
 O sistema deve detectar a alteração na rota de update e emitir um alerta de atualização pendente.
 
+Técnica de Teste:
+Tabela de Decisão.
+
 Feito por: Yago Alves
