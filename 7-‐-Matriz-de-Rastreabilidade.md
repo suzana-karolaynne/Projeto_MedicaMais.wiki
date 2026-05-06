@@ -4,7 +4,7 @@ Esta tabela demonstra a rastreabilidade bidirecional entre os Requisitos Funcion
 
 
 Código RF | Descrição do Requisito | Casos de Teste (CT) | Status
-|-----------|------------------------|-----------------------------|---------------------|---------------------|
+|-----------|------------------------|-----------------------------|---------------------|
 RF01 | Cadastro do idoso | T1, T6, T16, T29, T30, TF1, TF8, TF18, TF28, TF29, TF30 | Aprovado |
 RF02 | Usuários familiares | T2, T7, T21, TF2, TF16, TF21 | Aprovado |
 RF03 | Registro de medicação | T3, T8, T17, T24, T27, TF3, TF7, TF20, TF23, TF24, TF27 | Aprovado |
