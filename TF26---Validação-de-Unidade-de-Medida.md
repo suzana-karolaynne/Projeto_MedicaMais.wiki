@@ -20,5 +20,7 @@ Tentar salvar o formulário.
 
 Resultado Esperado: O sistema deve exibir um alerta de inconsistência ou restringir a seleção de unidades que não condizem com a forma física do medicamento.
 **Técnica de teste:**
+
 Partição de Equivalência
+
 Feito por: Micael silva
