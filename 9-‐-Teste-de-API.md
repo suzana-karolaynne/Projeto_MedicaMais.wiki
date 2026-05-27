@@ -1,10 +1,6 @@
-API01 - Cadastro de Usuário
-[[API01 - Modelagem]]
-[[API01 - Documentação Endpoint]]
-[[API01 - Implementação Postman]]
-[[API01 - Relatório]]
-API02 - Registro de Medicação
-[[API02 - Modelagem]]
-[[API02 - Documentação Endpoint]]
-[[API02 - Implementação Postman]]
-[[API02 - Relatório]]
+# 9 - Testes de API
+
+## APIs desenvolvidas
+
+- [[API01 - Login]]
+- [[API02 - Cadastro de Medicamento]]
