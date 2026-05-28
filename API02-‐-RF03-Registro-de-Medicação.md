@@ -31,14 +31,14 @@ Validar o comportamento do endpoint responsável pelo cadastro de medicamentos n
 | Índice | Partição | Descrição | Resultado Esperado |
 |---|---|---|---|
 | P1 | Dados válidos | Todos os campos preenchidos corretamente | Medicamento cadastrado com sucesso |
-| P2 | Campos obrigatórios vazios | Um ou mais campos obrigatórios não informados | Todos os campos são obrigatórios |
+| P2 | Campos obrigatórios vazios | Um ou mais campos obrigatórios não preenchidos | Todos os campos são obrigatórios |
 | P3 | Dose inválida | Dose menor ou igual a zero | Dose inválida |
 
 ---
 
-## Casos de Teste
+## Caso de Teste 01 — Cadastro válido de medicamento
 
-### CT01 — Dados válidos
+### Body (Request)
 
 ```json
 {
@@ -49,17 +49,29 @@ Validar o comportamento do endpoint responsável pelo cadastro de medicamentos n
 }
 ```
 
-Resultado esperado:
+### Testes (Postman - Tests)
 
-```json
-{
-  "mensagem": "Medicamento cadastrado com sucesso"
-}
+```javascript
+pm.test("Status code deve ser 201", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Mensagem de sucesso", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Medicamento cadastrado com sucesso");
+});
+
+pm.test("Medicamento deve retornar com a unidade correta", function () {
+    var json = pm.response.json();
+    pm.expect(json.medicamento.unidade).to.eql("gotas");
+});
 ```
 
 ---
 
-### CT02 — Campos obrigatórios vazios
+## Caso de Teste 02 — Campos obrigatórios vazios
+
+### Body (Request)
 
 ```json
 {
@@ -70,17 +82,24 @@ Resultado esperado:
 }
 ```
 
-Resultado esperado:
+### Testes (Postman - Tests)
 
-```json
-{
-  "mensagem": "Todos os campos são obrigatórios"
-}
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de erro de campos obrigatórios", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Todos os campos são obrigatórios");
+});
 ```
 
 ---
 
-### CT03 — Dose inválida
+## Caso de Teste 03 — Dose inválida
+
+### Body (Request)
 
 ```json
 {
@@ -91,12 +110,17 @@ Resultado esperado:
 }
 ```
 
-Resultado esperado:
+### Testes (Postman - Tests)
 
-```json
-{
-  "mensagem": "Dose inválida"
-}
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de erro de dose", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Dose inválida");
+});
 ```
 
 ---
@@ -111,7 +135,7 @@ POST /medicamentos
 
 ## Descrição
 
-Endpoint responsável pelo cadastro de medicamentos vinculados ao cuidado do idoso.
+Endpoint responsável pelo cadastro de medicamentos utilizados no cuidado do idoso.
 
 ---
 
@@ -213,12 +237,12 @@ pm.test("Status code deve ser 201", function () {
 });
 
 pm.test("Mensagem de sucesso", function () {
-    const json = pm.response.json();
+    var json = pm.response.json();
     pm.expect(json.mensagem).to.eql("Medicamento cadastrado com sucesso");
 });
 
 pm.test("Medicamento deve retornar com a unidade correta", function () {
-    const json = pm.response.json();
+    var json = pm.response.json();
     pm.expect(json.medicamento.unidade).to.eql("gotas");
 });
 ```
@@ -241,17 +265,27 @@ npm start
 http://localhost:3000/medicamentos
 ```
 
-4. Inserir o Body em formato JSON.
+4. Selecionar Body > raw > JSON.
 
-5. Inserir os scripts na aba Scripts > Post-response.
+5. Inserir o Body em formato JSON.
 
-6. Executar a requisição clicando em Send.
+6. Inserir os scripts na aba Scripts > Post-response.
 
-7. Validar os resultados na aba Test Results.
+7. Executar a requisição clicando em Send.
+
+8. Validar os resultados na aba Test Results.
 
 ---
 
 # 4. Relatório de Execução
+
+## Endpoint testado
+
+```txt
+POST /medicamentos
+```
+
+---
 
 ## Ambiente de Testes
 
@@ -263,23 +297,13 @@ http://localhost:3000/medicamentos
 
 ---
 
-## Resultado da Execução
+## CT01 — Cadastro válido de medicamento
 
-| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
-|---|---|---|---|
-| CT01 | Medicamento cadastrado com sucesso | Medicamento cadastrado com sucesso | Aprovado |
+Resultado esperado: 201 — Medicamento cadastrado com sucesso  
+Resultado obtido: 201 — Medicamento cadastrado com sucesso  
+Status: Aprovado
 
----
-
-## Test Results
-
--  Status code deve ser 201
--  Mensagem de sucesso
--  Medicamento deve retornar com a unidade correta
-
----
-
-## Evidência da Resposta
+### Evidência
 
 ```json
 {
@@ -295,6 +319,46 @@ http://localhost:3000/medicamentos
 
 ---
 
+## CT02 — Campos obrigatórios vazios
+
+Resultado esperado: 400 — Todos os campos são obrigatórios  
+Resultado obtido: 400 — Todos os campos são obrigatórios  
+Status: Aprovado
+
+### Evidência
+
+```json
+{
+  "mensagem": "Todos os campos são obrigatórios"
+}
+```
+
+---
+
+## CT03 — Dose inválida
+
+Resultado esperado: 400 — Dose inválida  
+Resultado obtido: 400 — Dose inválida  
+Status: Aprovado
+
+### Evidência
+
+```json
+{
+  "mensagem": "Dose inválida"
+}
+```
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+|---|---|---|
+| 3 | 3 | 0 |
+
+---
+
 ## Conclusão
 
-O endpoint apresentou comportamento conforme o esperado durante a execução do teste de cadastro de medicamento.
+Os testes executados apresentaram conformidade com o comportamento esperado do endpoint de cadastro de medicamentos, sem divergências entre resultado esperado e resultado obtido.
