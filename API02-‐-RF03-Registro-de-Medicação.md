@@ -273,9 +273,9 @@ http://localhost:3000/medicamentos
 
 ## Test Results
 
-- ✔ Status code deve ser 201
-- ✔ Mensagem de sucesso
-- ✔ Medicamento deve retornar com a unidade correta
+-  Status code deve ser 201
+-  Mensagem de sucesso
+-  Medicamento deve retornar com a unidade correta
 
 ---
 
