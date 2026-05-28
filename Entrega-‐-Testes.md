@@ -3,14 +3,14 @@
 ## Testes de API
 
 - [[API01 - RF01 Cadastro do Idoso]] -Suzana
-- [[API02 - RF03 Registro de Medicação]] -Suzana
+- [[API02 ‐ RF03 Registro de Medicação]] -Suzana
 
 ---
 
 ## Testes de Interface (Robot Framework)
 
-- [[UI01 - RF01 Cadastro do Idoso]] -Suzana
-- [[UI02 - RF03 Registro de Medicação]] -Suzana
+- [[UI01 ‐ RF01 Cadastro do Idoso]] -Suzana
+- [[UI02 ‐ RF03 Registro de Medicação]] -Suzana
 
 ---
 
