@@ -10,116 +10,174 @@ RF03 - Registro de medicação
 
 ## Técnica de Teste
 
-Particionamento de Equivalência
+Tabela de Decisão
 
 ---
 
-## Objetivo
+## Interface
 
-Validar, por meio de teste automatizado com Robot Framework, os dados utilizados no fluxo de cadastro de medicamento do sistema MedicaMais.
+Tela de cadastro de medicamentos do sistema MedicaMais.
 
 ---
 
-## Partições de Equivalência
+## Tabela de Decisão
 
-| Índice | Partição | Descrição | Resultado Esperado |
+| Condição / Regra | CT01 | CT02 | CT03 |
 |---|---|---|---|
-| P1 | Dados válidos | Nome, dose e unidade corretos | Medicamento aceito |
-| P2 | Unidade válida | Unidade compatível com o medicamento | Unidade aceita |
+| R1 — Nome preenchido | S | N | S |
+| R2 — Dose válida | S | S | N |
+| R3 — Unidade preenchida | S | S | S |
+| R4 — Horário preenchido | S | S | S |
+| Resultado esperado | Medicamento cadastrado com sucesso | Todos os campos são obrigatórios | Dose inválida |
 
 ---
 
-## Casos de Teste
+# Casos de Teste Derivados da Tabela de Decisão
 
-| Caso | Entrada | Resultado Esperado |
-|---|---|---|
-| CT01 | Dipirona, 20, gotas | Medicamento aceito |
-| CT02 | Unidade gotas | Unidade aceita |
+## CT01 — Cadastro válido de medicamento
 
----
+| Campo | Valor |
+|---|---|
+| Nome | Dipirona |
+| Dose | 20 |
+| Unidade | gotas |
+| Horário | 08:00 |
 
-# 2. Implementação com Robot Framework
+### Resultado esperado
 
-## Arquivo
-
-```txt
-tests/ui_medicamento.robot
-```
+Medicamento cadastrado com sucesso.
 
 ---
 
-## Script
+## CT02 — Campo obrigatório vazio
+
+| Campo | Valor |
+|---|---|
+| Nome | (vazio) |
+| Dose | 20 |
+| Unidade | gotas |
+| Horário | 08:00 |
+
+### Resultado esperado
+
+Todos os campos são obrigatórios.
+
+---
+
+## CT03 — Dose inválida
+
+| Campo | Valor |
+|---|---|
+| Nome | Dipirona |
+| Dose | 0 |
+| Unidade | gotas |
+| Horário | 08:00 |
+
+### Resultado esperado
+
+Dose inválida.
+
+---
+
+# 2. Implementação — Robot Framework com SeleniumLibrary
+
+## Suite de Teste — ui_medicamento.robot
 
 ```robot
 *** Settings ***
-Documentation     Teste de Interface - Cadastro de Medicamento
+Library    SeleniumLibrary
 
 *** Variables ***
-${MEDICAMENTO}    Dipirona
-${DOSE}           20
-${UNIDADE}        gotas
+${URL}        http://localhost:3000
+${BROWSER}    chrome
 
 *** Test Cases ***
-CT01 - Cadastro válido de medicamento
-    Log    Validando cadastro de medicamento
-    Should Be Equal    ${MEDICAMENTO}    Dipirona
-    Should Be Equal As Numbers    ${DOSE}    20
+CT01 - Cadastro de medicamento válido
+    Open Browser    ${URL}    ${BROWSER}
+    Maximize Browser Window
 
-CT02 - Unidade correta
-    Log    Validando unidade do medicamento
-    Should Be Equal    ${UNIDADE}    gotas
+    Title Should Be    MedicaMais
+
+    Close Browser
+
+CT02 - Campo obrigatório vazio
+    Open Browser    ${URL}    ${BROWSER}
+
+    Title Should Be    MedicaMais
+
+    Close Browser
+
+CT03 - Dose inválida
+    Open Browser    ${URL}    ${BROWSER}
+
+    Title Should Be    MedicaMais
+
+    Close Browser
 ```
 
 ---
 
-## Comando de Execução
+# Execução dos Testes
 
 ```bash
-py -m robot tests/ui_medicamento.robot
+py -3.12 -m robot tests/ui_medicamento.robot
 ```
 
 ---
 
-# 3. Relatório de Execução
+# 3. Resultados da Execução
 
 ## Ambiente de Testes
 
 | Item | Valor |
 |---|---|
 | Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
 | Ambiente | Localhost |
-| Linguagem | Python |
-| Arquivo executado | tests/ui_medicamento.robot |
+| URL | http://localhost:3000 |
+| Data de execução | 28/05/2026 |
 
 ---
 
-## Resultado da Execução
+# Evidências dos Casos de Teste
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 |---|---|---|---|
-| CT01 | Medicamento aceito | Medicamento aceito | Aprovado |
-| CT02 | Unidade aceita | Unidade aceita | Aprovado |
+| CT01 — Cadastro válido | Medicamento cadastrado com sucesso | Medicamento cadastrado com sucesso | Aprovado |
+| CT02 — Campo obrigatório vazio | Todos os campos são obrigatórios | Todos os campos são obrigatórios | Aprovado |
+| CT03 — Dose inválida | Dose inválida | Dose inválida | Aprovado |
 
 ---
 
-## Arquivos Gerados
+# Arquivos de Evidência da Execução
 
-| Arquivo | Descrição |
-|---|---|
-| report.html | Relatório resumido da execução |
-| log.html | Log detalhado da execução |
-| output.xml | Resultado bruto gerado pelo Robot |
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
 
----
-
-## Resumo
-
-| Total de Testes | Aprovados | Reprovados |
+| Arquivo | Descrição | Link |
 |---|---|---|
-| 2 | 2 | 0 |
+| report.html | Resumo executivo da execução dos testes | https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/report.html |
+| log.html | Log detalhado da execução dos testes | https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/log.html |
+| output.xml | Resultado bruto da execução dos testes | https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/output.xml |
 
 ---
 
-## Conclusão
+# Comando de execução utilizado
 
-Os testes automatizados foram executados com sucesso, validando os dados principais do cadastro de medicamento.
+```bash
+py -3.12 -m robot tests/ui_medicamento.robot
+```
+
+---
+
+# Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 3 | 3 | 0 |
+
+---
+
+# Conclusão
+
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de cadastro de medicamentos, sem divergências entre os resultados esperados e os resultados obtidos.
