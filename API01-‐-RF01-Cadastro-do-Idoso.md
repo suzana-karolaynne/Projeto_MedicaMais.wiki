@@ -36,9 +36,9 @@ Validar o comportamento do endpoint responsável pela autenticação do respons�
 
 ---
 
-## Casos de Teste
+## Caso de Teste 01 — Login com credenciais válidas
 
-### CT01 — Credenciais válidas
+### Body (Request)
 
 ```json
 {
@@ -47,7 +47,7 @@ Validar o comportamento do endpoint responsável pela autenticação do respons�
 }
 ```
 
-Resultado esperado:
+### Resultado esperado
 
 ```json
 {
@@ -57,7 +57,9 @@ Resultado esperado:
 
 ---
 
-### CT02 — Credenciais inválidas
+## Caso de Teste 02 — Credenciais inválidas
+
+### Body (Request)
 
 ```json
 {
@@ -66,7 +68,7 @@ Resultado esperado:
 }
 ```
 
-Resultado esperado:
+### Resultado esperado
 
 ```json
 {
@@ -76,7 +78,9 @@ Resultado esperado:
 
 ---
 
-### CT03 — Campos vazios
+## Caso de Teste 03 — Campos obrigatórios vazios
+
+### Body (Request)
 
 ```json
 {
@@ -85,7 +89,7 @@ Resultado esperado:
 }
 ```
 
-Resultado esperado:
+### Resultado esperado
 
 ```json
 {
@@ -109,7 +113,9 @@ Endpoint responsável pela autenticação de usuários no sistema MedicaMais.
 
 ---
 
-## Headers
+## Requisição
+
+### Headers
 
 | Key | Value |
 |---|---|
@@ -117,7 +123,7 @@ Endpoint responsável pela autenticação de usuários no sistema MedicaMais.
 
 ---
 
-## Body da Requisição
+### Body
 
 ```json
 {
@@ -130,7 +136,7 @@ Endpoint responsável pela autenticação de usuários no sistema MedicaMais.
 
 ## Respostas
 
-### 200 — Sucesso
+### 200 — Login realizado com sucesso
 
 ```json
 {
@@ -170,7 +176,9 @@ POST http://localhost:3000/login
 
 ---
 
-## Headers
+## Configuração da requisição
+
+### Headers
 
 | Key | Value |
 |---|---|
@@ -178,7 +186,15 @@ POST http://localhost:3000/login
 
 ---
 
-## Body utilizado
+## Autenticação
+
+Não aplicável.
+
+---
+
+## Caso de Teste 01 — Login com credenciais válidas
+
+### Body (Request)
 
 ```json
 {
@@ -187,9 +203,7 @@ POST http://localhost:3000/login
 }
 ```
 
----
-
-## Scripts Postman (Post-response)
+### Testes (Postman - Tests)
 
 ```javascript
 pm.test("Status code deve ser 200", function () {
@@ -197,8 +211,60 @@ pm.test("Status code deve ser 200", function () {
 });
 
 pm.test("Mensagem de sucesso", function () {
-    const json = pm.response.json();
+    var json = pm.response.json();
     pm.expect(json.mensagem).to.eql("Login realizado com sucesso");
+});
+```
+
+---
+
+## Caso de Teste 02 — Credenciais inválidas
+
+### Body (Request)
+
+```json
+{
+  "email": "suzanakarolaynne@gmail.com",
+  "senha": "senhaErrada"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 401", function () {
+    pm.response.to.have.status(401);
+});
+
+pm.test("Mensagem de erro de login", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Credenciais inválidas");
+});
+```
+
+---
+
+## Caso de Teste 03 — Campos obrigatórios vazios
+
+### Body (Request)
+
+```json
+{
+  "email": "",
+  "senha": ""
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de erro de campos obrigatórios", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Email e senha são obrigatórios");
 });
 ```
 
@@ -220,17 +286,27 @@ npm start
 http://localhost:3000/login
 ```
 
-4. Inserir o Body em formato JSON.
+4. Selecionar Body > raw > JSON.
 
-5. Inserir os scripts na aba Scripts > Post-response.
+5. Inserir o Body correspondente ao caso de teste.
 
-6. Executar a requisição clicando em Send.
+6. Inserir os scripts na aba Scripts > Post-response.
 
-7. Validar os resultados na aba Test Results.
+7. Executar a requisição clicando em Send.
+
+8. Validar os resultados na aba Test Results.
 
 ---
 
 # 4. Relatório de Execução
+
+## Endpoint testado
+
+```txt
+POST /login
+```
+
+---
 
 ## Ambiente de Testes
 
@@ -242,22 +318,13 @@ http://localhost:3000/login
 
 ---
 
-## Resultado da Execução
+## CT01 — Login com credenciais válidas
 
-| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
-|---|---|---|---|
-| CT01 | Login realizado com sucesso | Login realizado com sucesso | Aprovado |
+Resultado esperado: 200 — Login realizado com sucesso  
+Resultado obtido: 200 — Login realizado com sucesso  
+Status: Aprovado
 
----
-
-## Test Results
-
-- ✔ Status code deve ser 200
-- ✔ Mensagem de sucesso
-
----
-
-## Evidência da Resposta
+### Evidência
 
 ```json
 {
@@ -267,6 +334,46 @@ http://localhost:3000/login
 
 ---
 
+## CT02 — Credenciais inválidas
+
+Resultado esperado: 401 — Credenciais inválidas  
+Resultado obtido: 401 — Credenciais inválidas  
+Status: Aprovado
+
+### Evidência
+
+```json
+{
+  "mensagem": "Credenciais inválidas"
+}
+```
+
+---
+
+## CT03 — Campos obrigatórios vazios
+
+Resultado esperado: 400 — Email e senha são obrigatórios  
+Resultado obtido: 400 — Email e senha são obrigatórios  
+Status: Aprovado
+
+### Evidência
+
+```json
+{
+  "mensagem": "Email e senha são obrigatórios"
+}
+```
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+|---|---|---|
+| 3 | 3 | 0 |
+
+---
+
 ## Conclusão
 
-O endpoint apresentou comportamento conforme o esperado durante a execução do teste de autenticação.
+Os testes executados apresentaram conformidade com o comportamento esperado do endpoint de login, sem divergências entre resultado esperado e resultado obtido.
