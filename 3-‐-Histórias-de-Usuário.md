@@ -48,3 +48,28 @@ Como membro da família, quero atribuir tarefas de cuidado aos familiares, para 
 
 #### HU07 - Histórico de cuidados
 Como familiar, quero consultar o histórico de atividades realizadas, para acompanhar os cuidados prestados ao idoso.
+
+---
+
+#### HU11 - Baixa automática de estoque
+Como filho(a) responsável, quero que o sistema atualize o estoque de medicamentos automaticamente após cada consumo, para saber o momento exato de providenciar a compra de mais unidades sem precisar contar manualmente.
+
+---
+
+#### HU12 - Relatório semanal
+Como familiar cuidador, quero visualizar um relatório consolidado com a rotina da semana, para acompanhar a evolução da saúde do idoso de forma clara, mesmo quando não estiver presente.
+
+---
+
+#### HU13 - Restrição de perfil
+Como filho(a) responsável, quero restringir permissões de edição e exclusão de dados para cuidadores secundários, para garantir a integridade e segurança do histórico de saúde do idoso contra deleções acidentais.
+
+---
+
+#### HU14 - Registro de sinais vitais
+Como cuidador(a), quero registrar a pressão arterial, temperatura e outros sinais vitais no perfil do idoso, para que essas informações fiquem organizadas e disponíveis para o médico na próxima consulta.
+
+---
+
+#### HU15 - Envio de mensagem no chat
+Como familiar cuidador, quero enviar mensagens instantâneas dentro da própria plataforma, para que a comunicação sobre os cuidados ou emergências seja rápida e não se perca em outros aplicativos.
