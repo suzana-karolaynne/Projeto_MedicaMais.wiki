@@ -58,25 +58,25 @@ O acesso ao sistema deve ser condicionado à autenticação por login e senha.
 
 ---
 
-### RN11 - Baixa Automática de Estoque
+**RN11 - Baixa Automática de Estoque
 O sistema deve subtrair automaticamente a dose correspondente do estoque do medicamento no momento em que o status do lembrete de medicação for marcado como "Concluído" pelo cuidador.
 
 ---
 
-### RN12 - Fechamento de Relatório Semanal
+**RN12 - Fechamento de Relatório Semanal
 O relatório semanal de cuidados deve compilar os dados registrados (medicações, histórico e sinais vitais) de segunda-feira a domingo e ser gerado/fechado automaticamente até as 23h59 de domingo.
 
 ---
 
-### RN13 - Restrição de Exclusão por Perfil
+**RN13 - Restrição de Exclusão por Perfil
 Usuários classificados como "Cuidadores Secundários" não possuem privilégios para excluir registros de histórico, editar prescrições médicas ou remover perfis de idosos, sendo limitados apenas a ações de leitura e inclusão de dados diários.
 
 ---
 
-### RN14 - Validação de Sinais Vitais
+**RN14 - Validação de Sinais Vitais
 O sistema deve validar os dados de sinais vitais inseridos, bloqueando o envio de valores irreais (ex: temperatura fora da faixa fisiológica de 34°C a 43°C) e exibindo uma mensagem de erro na tela.
 
 ---
 
-### RN15 - Limites e Restrições do Chat
+**RN15 - Limites e Restrições do Chat
 As mensagens enviadas no chat do sistema devem respeitar o limite máximo de 500 caracteres por envio. O envio de anexos não pode exceder 5MB para evitar sobrecarga no banco de dados.
