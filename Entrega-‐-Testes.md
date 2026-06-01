@@ -2,27 +2,35 @@
 
 ## Testes de API
 
-- [[API01 ‐ RF01 Cadastro do Idoso]] -Suzana
-- [[API02 ‐ RF03 Registro de Medicação]] -Suzana
+- [[API01 ‐ RF01 Cadastro do Idoso]] - Suzana
+- [[API02 ‐ RF03 Registro de Medicação]] - Suzana
+- [[API03 - RF14 Registro de Sinais Vitais]] - Riquelme
+- [[API04 - RF04 Agenda de Consultas]] - Riquelme
 
 ---
 
 ## Testes de Interface (Robot Framework)
 
-- [[UI01 ‐ RF01 Cadastro do Idoso]] -Suzana
-- [[UI02 ‐ RF03 Registro de Medicação]] -Suzana
+- [[UI01 ‐ RF01 Cadastro do Idoso]] - Suzana
+- [[UI02 ‐ RF03 Registro de Medicação]] - Suzana
+- [[UI03 - RF14 Registro de Sinais Vitais]] - Riquelme
+- [[UI04 - RF04 Agenda de Consultas]] - Riquelme
 
 ---
 
 ## Arquivos Robot Framework
 
 ### Login
-
 https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_login.robot
 
 ### Medicamentos
-
 https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_medicamento.robot
+
+### Sinais Vitais (Riquelme)
+https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_sinais_vitais.robot
+
+### Agenda (Riquelme)
+https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_agenda.robot
 
 ---
 
