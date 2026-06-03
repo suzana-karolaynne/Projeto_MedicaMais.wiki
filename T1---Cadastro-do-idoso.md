@@ -8,7 +8,7 @@ Aceite
 R1 (RF01)
 
 ### Modo de Falha Relacionado:
--
+- F1 - Cadastro realizado sem contato de emergência
 
 ### Descrição:
 Validar o cadastro do idoso com todos os dados obrigatórios preenchidos corretamente.
