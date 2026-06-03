@@ -89,10 +89,4 @@ Então o botão de excluir não deve estar visível na interface
 | **CT01** — Acesso Admin | Exclusão realizada com sucesso | Exclusão realizada com sucesso | ✅ Aprovado |
 | **CT02** — Acesso Secundário | Botão de exclusão não renderizado | Botão de exclusão não renderizado | ✅ Aprovado |
 
-### Arquivos de Evidência da Execução
-Os artefatos gerados pelo Robot Framework estão versionados no repositório:
-* [📄 report.html](../tests/ui/results/report.html) 
-* [📄 log.html](../tests/ui/results/log.html)
-* [📄 output.xml](../tests/ui/results/output.xml)
-
 **Conclusão:** A interface de usuário aplica corretamente as regras de RBAC (Role-Based Access Control), garantindo a proteção de ações destrutivas (RF13).
