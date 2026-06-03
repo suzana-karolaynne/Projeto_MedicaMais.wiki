@@ -1,4 +1,4 @@
-# API 01 — Teste de Geração de Relatório Semanal (RF12)
+# API 05 — Teste de Geração de Relatório Semanal (RF12)
 
 ## 1. Modelagem de Teste de API — Particionamento de Equivalência
 **Endpoint:** `GET /relatorios/semanal`
