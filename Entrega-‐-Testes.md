@@ -7,7 +7,7 @@
 - [[API03 - RF14 Registro de Sinais Vitais]] - Riquelme
 - [[API04 - RF04 Agenda de Consultas]] - Riquelme
 - [[API05 - RF12 Geração de relatório semanal]] Vinícius
-- [[API06 - RF12 Controle de acesso e permissões]] Vinícius
+- [[API06 - RF13 Controle de acesso e permissões]] Vinícius
 
 ---
 
