@@ -1,26 +1,27 @@
 # API 05 — Teste de Geração de Relatório Semanal (RF12)
 
-## 1. Modelagem de Teste de API — Particionamento de Equivalência
+## 1. Modelagem de Teste de API — Análise de Valor Limite (BVA)
 **Endpoint:** `GET /relatorios/semanal`
-**Foco da Validação:** Parâmetros de data (`dataInicio` e `dataFim`) e extração de métricas processadas nos últimos 7 dias.
+**Foco da Validação:** Regra de negócio que limita a geração do relatório a um período máximo de 7 dias entre a `dataInicio` e a `dataFim`.
 
-### Partições Mapeadas
-| Índice | Partição | Descrição | Resultado Esperado |
+### Limites Mapeados (Regra: Máximo de 7 dias)
+| Índice | Limite Testado | Período (Exemplo) | Resultado Esperado |
 | :--- | :--- | :--- | :--- |
-| **P1** | Período Válido (Com dados) | Parâmetros corretos (ex: 2026-05-25 a 2026-06-01) com registros existentes | `200 — OK` |
-| **P2** | Formato de Data Inválido | Data enviada com formato errado (ex: 25/05/2026) | `400 — Bad Request` |
-| **P3** | Período Válido (Sem dados) | Parâmetros corretos, mas nenhum sinal vital registrado no período | `200 — OK` (Lista vazia) |
+| **L1** | Abaixo do Limite (6 dias) | `2026-05-26` a `2026-06-01` | `200 — OK` |
+| **L2** | No Limite Exato (7 dias) | `2026-05-25` a `2026-06-01` | `200 — OK` |
+| **L3** | Acima do Limite (8 dias) | `2026-05-24` a `2026-06-01` | `400 — Bad Request` |
 
 ### Casos de Teste Derivados
-| ID | Descrição | Partição | dataInicio | dataFim | Saída Esperada |
+| ID | Descrição | Limite | dataInicio | dataFim | Saída Esperada |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CT01** | Busca com sucesso | P1 | 2026-05-25 | 2026-06-01 | HTTP 200 (JSON com métricas) |
-| **CT02** | Erro de formatação | P2 | 25/05/2026 | 2026-06-01 | HTTP 400 (Mensagem de erro) |
+| **CT01** | Intervalo de 6 dias | L1 | 2026-05-26 | 2026-06-01 | HTTP 200 (JSON com métricas) |
+| **CT02** | Intervalo de 7 dias | L2 | 2026-05-25 | 2026-06-01 | HTTP 200 (JSON com métricas) |
+| **CT03** | Intervalo de 8 dias | L3 | 2026-05-24 | 2026-06-01 | HTTP 400 (Erro de regra de negócio) |
 
 ---
 
 ## 2. Documentação da API — Relatório Semanal
-* **Descrição:** Extrai as métricas de atividades e sinais vitais do período de 7 dias selecionado para a geração do dashboard.
+* **Descrição:** Extrai as métricas de atividades e sinais vitais processadas. O sistema impõe um limite máximo de 7 dias para a extração a fim de evitar sobrecarga no banco de dados.
 * **Headers:** `Content-Type: application/json`
 * **Parâmetros da Requisição (Query Params):**
 ```json
