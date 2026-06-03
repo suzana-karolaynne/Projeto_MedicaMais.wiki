@@ -8,7 +8,7 @@ Aceite
 R2 (RF02)
 
 ### Modo de Falha Relacionado:
--
+-Acesso ao sistema com credenciais incorretas aceitas
 
 ### Descrição:
 Validar o cadastro de um novo usuário familiar ou cuidador no sistema.
