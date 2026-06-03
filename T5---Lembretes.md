@@ -8,7 +8,7 @@ Aceite
 R5 (RF05)
 
 ### Modo de Falha Relacionado:
--
+-F4 - Lembrete de medicação não exibido no horário correto
 
 ### Descrição:
 Validar o funcionamento do sistema de lembretes para medicação.
