@@ -98,10 +98,4 @@ E fecha o navegador
 | **CT02** — Intervalo > 7 dias | Erro: "Período máximo de 7 dias" | Erro: "Período máximo de 7 dias" | ✅ Aprovado |
 | **CT03** — Campo vazio | Erro: "Data Inicial obrigatória" | Erro: "Data Inicial obrigatória" | ✅ Aprovado |
 
-### Arquivos de Evidência da Execução
-Os artefatos gerados pelo Robot Framework estão versionados no repositório:
-* [📄 report.html](../tests/ui/results/report.html) (Resumo executivo)
-* [📄 log.html](../tests/ui/results/log.html) (Log detalhado com screenshots em caso de falha)
-* [📄 output.xml](../tests/ui/results/output.xml) (Resultado bruto)
-
 **Conclusão:** A interface lidou corretamente com as restrições de data, respeitando as validações front-end estabelecidas para o RF12.
