@@ -17,6 +17,7 @@
 - [[UI02 ‐ RF03 Registro de Medicação]] - Suzana
 - [[UI03 - RF14 Registro de Sinais Vitais]] - Riquelme
 - [[UI04 - RF04 Agenda de Consultas]] - Riquelme
+- [[UI05 - RF12 Geração de Relatório semanal]] Vinícius
 
 ---
 
