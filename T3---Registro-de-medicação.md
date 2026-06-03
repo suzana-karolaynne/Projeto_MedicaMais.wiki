@@ -8,7 +8,7 @@ Aceite
 R3 (RF03)
 
 ### Modo de Falha Relacionado:
--
+- F3 - Medicação cadastrada incorretamente
 
 ### Descrição:
 Validar o registro de um medicamento com horário definido.
