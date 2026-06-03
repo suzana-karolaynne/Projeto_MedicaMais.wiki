@@ -36,6 +36,12 @@ https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_sinai
 ### Agenda (Riquelme)
 https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_agenda.robot
 
+### Relatório Semanal (Vinícius)
+https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_relatorio_semanal.robot
+
+### Controle de Acesso (Vinícius)
+https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_controle_acesso.robot
+
 ---
 
 ## Relatórios de Execução
