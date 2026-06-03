@@ -94,8 +94,8 @@ E fecha o navegador
 ### Evidências dos Casos de Teste
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 | :--- | :--- | :--- | :--- |
-| **CT01** — Intervalo válido | Tabela de resultados visível | Tabela de resultados visível | ✅ Aprovado |
-| **CT02** — Intervalo > 7 dias | Erro: "Período máximo de 7 dias" | Erro: "Período máximo de 7 dias" | ✅ Aprovado |
-| **CT03** — Campo vazio | Erro: "Data Inicial obrigatória" | Erro: "Data Inicial obrigatória" | ✅ Aprovado |
+| **CT01** — Intervalo válido | Tabela de resultados visível | Tabela de resultados visível | Aprovado |
+| **CT02** — Intervalo > 7 dias | Erro: "Período máximo de 7 dias" | Erro: "Período máximo de 7 dias" | Aprovado |
+| **CT03** — Campo vazio | Erro: "Data Inicial obrigatória" | Erro: "Data Inicial obrigatória" | Aprovado |
 
 **Conclusão:** A interface lidou corretamente com as restrições de data, respeitando as validações front-end estabelecidas para o RF12.
