@@ -1,4 +1,4 @@
-# API 02 — Teste de Controle de Acesso e Permissões (RF13)
+# API 06 — Teste de Controle de Acesso e Permissões (RF13)
 
 ## 1. Modelagem de Teste de API — Particionamento de Equivalência
 **Endpoint:** `DELETE /sinais-vitais/{id}`
