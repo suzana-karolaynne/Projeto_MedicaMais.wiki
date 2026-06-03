@@ -1,4 +1,4 @@
-# UI 01 — Teste de Interface: Geração de Relatório Semanal (RF12)
+# UI 05 — Teste de Interface: Geração de Relatório Semanal (RF12)
 
 ## 1. Modelagem de Teste Web — Tabela de Decisão
 **Interface:** Tela de Geração de Relatórios (`/relatorios`)
@@ -69,9 +69,3 @@ Quando solicitar a geração do relatório
 Então o sistema deve apresentar a mensagem de erro
     [Arguments]    ${mensagem}
     Element Text Should Be    ${MENSAGEM_ERRO}    ${mensagem}
-
-Então o sistema deve exibir a tabela de resultados
-    Element Should Be Visible    ${TABELA_RESULTADOS}
-
-E fecha o navegador
-    Close Browser
