@@ -86,7 +86,7 @@ Então o botão de excluir não deve estar visível na interface
 ### Evidências dos Casos de Teste
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 | :--- | :--- | :--- | :--- |
-| **CT01** — Acesso Admin | Exclusão realizada com sucesso | Exclusão realizada com sucesso | ✅ Aprovado |
-| **CT02** — Acesso Secundário | Botão de exclusão não renderizado | Botão de exclusão não renderizado | ✅ Aprovado |
+| **CT01** — Acesso Admin | Exclusão realizada com sucesso | Exclusão realizada com sucesso | Aprovado |
+| **CT02** — Acesso Secundário | Botão de exclusão não renderizado | Botão de exclusão não renderizado | Aprovado |
 
 **Conclusão:** A interface de usuário aplica corretamente as regras de RBAC (Role-Based Access Control), garantindo a proteção de ações destrutivas (RF13).
