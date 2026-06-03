@@ -1,4 +1,4 @@
-# UI 05 — Teste de Interface: Geração de Relatório Semanal (RF12)
+# UI 01 — Teste de Interface: Geração de Relatório Semanal (RF12)
 
 ## 1. Modelagem de Teste Web — Tabela de Decisão
 **Interface:** Tela de Geração de Relatórios (`/relatorios`)
@@ -69,3 +69,39 @@ Quando solicitar a geração do relatório
 Então o sistema deve apresentar a mensagem de erro
     [Arguments]    ${mensagem}
     Element Text Should Be    ${MENSAGEM_ERRO}    ${mensagem}
+
+Então o sistema deve exibir a tabela de resultados
+    Element Should Be Visible    ${TABELA_RESULTADOS}
+
+E fecha o navegador
+    Close Browser
+```
+
+---
+
+## 3. Relatório de Execução de Testes
+**Comando de execução utilizado:** `robot relatorio_semanal.robot`
+
+### Ambiente de Testes
+| Item | Valor |
+| :--- | :--- |
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| URL | `http://localhost:3000/relatorios` |
+| Data de execução | 03/06/2026 |
+
+### Evidências dos Casos de Teste
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+| :--- | :--- | :--- | :--- |
+| **CT01** — Intervalo válido | Tabela de resultados visível | Tabela de resultados visível | ✅ Aprovado |
+| **CT02** — Intervalo > 7 dias | Erro: "Período máximo de 7 dias" | Erro: "Período máximo de 7 dias" | ✅ Aprovado |
+| **CT03** — Campo vazio | Erro: "Data Inicial obrigatória" | Erro: "Data Inicial obrigatória" | ✅ Aprovado |
+
+### Arquivos de Evidência da Execução
+Os artefatos gerados pelo Robot Framework estão versionados no repositório:
+* [📄 report.html](../tests/ui/results/report.html) (Resumo executivo)
+* [📄 log.html](../tests/ui/results/log.html) (Log detalhado com screenshots em caso de falha)
+* [📄 output.xml](../tests/ui/results/output.xml) (Resultado bruto)
+
+**Conclusão:** A interface lidou corretamente com as restrições de data, respeitando as validações front-end estabelecidas para o RF12.
