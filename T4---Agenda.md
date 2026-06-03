@@ -8,7 +8,7 @@ Aceite
 R4 (RF04)
 
 ### Modo de Falha Relacionado:
--
+F5-Agendamento de consulta em data passada
 
 ### Descrição:
 Validar o registro de uma consulta médica na agenda.
