@@ -30,7 +30,7 @@
 ---
 
 ## 3. Implementação no Postman
-**Link para a Collection exportada:** [📂 Acessar RF12_Collection.json no Repositório](../tests/postman/RF12_Relatorio_Semanal.postman_collection.json) 
+**Link para a Collection exportada:** [Acessar RF12_Collection.json no Repositório](../tests/postman/RF12_Relatorio_Semanal.postman_collection.json) 
 
 **Configuração padrão da requisição:** `GET http://localhost:8080/relatorios/semanal`
 
@@ -66,7 +66,7 @@ pm.test("Mensagem de erro de limite excedido", function () {
 ### Evidências
 
 **CT01 e CT02 — Dentro dos Limites Permitidos (0 a 7 dias)**
-* **Resultado obtido:** `200 OK` (Status: ✅ Aprovado)
+* **Resultado obtido:** `200 OK` (Status: Aprovado)
 * **Response Body:**
 ```json
 {
@@ -79,7 +79,7 @@ pm.test("Mensagem de erro de limite excedido", function () {
 ```
 
 **CT03 — Excedendo o Limite (8 ou mais dias)**
-* **Resultado obtido:** `400 Bad Request` (Status: ✅ Aprovado)
+* **Resultado obtido:** `400 Bad Request` (Status: Aprovado)
 * **Response Body:**
 ```json
 {
