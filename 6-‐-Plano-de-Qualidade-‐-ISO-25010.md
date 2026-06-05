@@ -6,62 +6,57 @@ Este plano de qualidade tem como objetivo definir os atributos, métricas e mét
 
 Considerando que o sistema atua diretamente no cuidado com o idoso, foram priorizados atributos que garantem segurança, confiabilidade e facilidade de uso.
 
-
+---
 
 ### 1. Atributos de Qualidade Relevantes
 
-Os principais atributos considerados são:
+Os principais atributos de qualidade considerados para o sistema MedicaMais são:
 
-- **Adequação Funcional**: Garante que o sistema atenda corretamente aos requisitos definidos.
-- **Usabilidade e Acessibilidade**: Permite que usuários de diferentes perfis utilizem o sistema com facilidade.
-- **Segurança (Confidencialidade)**: Protege dados sensíveis conforme a LGPD.
-- **Confiabilidade**: Garante disponibilidade contínua do sistema.
-- **Manutenibilidade**: Facilita correções e evolução do sistema.
+- **Completude Funcional**: Garantia de que todas as funcionalidades necessárias para o acompanhamento do idoso estejam disponíveis no sistema.
 
+- **Correção Funcional**: Garantia de que os resultados apresentados pelo sistema sejam corretos e consistentes.
 
+- **Acessibilidade**: Possibilidade de utilização do sistema por usuários com diferentes níveis de conhecimento tecnológico.
 
-### 2. Metas Quantitativas e Métricas
+- **Operabilidade**: Facilidade de navegação e execução das funcionalidades pelos familiares e cuidadores.
 
-| Atributo (ISO 25010) | Métrica | Meta (Critério de Aceite) |
-|----------------------|--------|----------------------------|
-| Adequação Funcional | Taxa de sucesso nos testes | 100% dos requisitos (RF01 a RF06) aprovados |
-| Usabilidade | Escala SUS | Pontuação mínima de 75 |
-| Acessibilidade | WCAG 2.1 (Nível AA) | 100% de conformidade |
-| Performance | Tempo de resposta da API | Média inferior a 500ms |
-| Segurança | Controle de acesso | Zero falhas críticas |
-| Manutenibilidade | Cobertura de testes | Mínimo de 80% |
+- **Confidencialidade**: Proteção dos dados pessoais e médicos do idoso contra acessos não autorizados.
 
+- **Integridade**: Garantia de que as informações armazenadas não sejam alteradas indevidamente.
 
+- **Disponibilidade**: Capacidade do sistema de permanecer acessível quando necessário.
 
-### 3. Metodologia de Validação e Ferramentas
+- **Modificabilidade**: Facilidade para realizar correções e evoluções futuras no sistema.
 
-#### Validação de Código
-- Jest / PyTest → Testes unitários  
-- SonarCloud / ESLint → Análise estática  
+---
 
-#### Validação de Interface e Acessibilidade
-- Lighthouse / Axe DevTools → Auditoria automática  
-- Testes de percurso cognitivo → Simulação de uso real  
+### 2. Metas Quantitativas, Métricas e Metodologia de Qualidade
 
-#### Validação de Integração
-- Postman / Insomnia → Testes de API  
+| Atributo de Qualidade | Métrica | Meta (Critério de Aceite) | Metodologia de Qualidade |
+|----------------------|----------|----------------------------|--------------------------|
+| Completude Funcional | Taxa de sucesso nos testes | 100% dos requisitos (RF01 a RF06) aprovados | Testes unitários com Jest / PyTest |
+| Correção Funcional | Taxa de aprovação dos casos de teste | 100% dos testes executados sem falhas críticas | Testes funcionais e de integração |
+| Acessibilidade | WCAG 2.1 (Nível AA) | 100% de conformidade | Lighthouse / Axe DevTools |
+| Operabilidade | Escala SUS | Pontuação mínima de 75 | Testes de percurso cognitivo |
+| Confidencialidade | Controle de acesso | Zero falhas críticas de segurança | Análise estática com SonarCloud / ESLint |
+| Integridade | Consistência dos dados | 100% dos registros armazenados corretamente | Testes de validação e integração |
+| Disponibilidade | Tempo de funcionamento do sistema | Disponibilidade durante toda a execução dos testes | Testes de integração |
+| Modificabilidade | Cobertura de testes | Mínimo de 80% | GitHub Actions para execução automática dos testes |
 
-#### Integração Contínua
-- GitHub Actions → Execução automática de testes em cada Pull Request  
+---
 
-
-
-### 4. Validação em Cenário Profissional
+### 3. Validação em Cenário Profissional
 
 Em um ambiente corporativo, seriam aplicadas práticas adicionais:
 
-- Auditoria de conformidade com a LGPD  
-- Testes de estresse (K6 / JMeter)  
-- Monitoramento em tempo real (Datadog / New Relic)  
-- Testes de intrusão (Pentest)  
+- Auditoria de conformidade com a LGPD
+- Testes de estresse (K6 / JMeter)
+- Monitoramento em tempo real (Datadog / New Relic)
+- Testes de intrusão (Pentest)
 
-
+---
 
 ### Considerações Finais
 
 A aplicação das práticas descritas garante que o sistema atenda aos padrões de qualidade exigidos, reduzindo riscos e aumentando a confiabilidade do produto final.
+
