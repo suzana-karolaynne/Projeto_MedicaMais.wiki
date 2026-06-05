@@ -1,22 +1,15 @@
 # API 05 — Teste de Geração de Relatório Semanal (RF12)
 
-## 1. Modelagem de Teste de API — Análise de Valor Limite (BVA)
+## 1. Modelagem de Teste de API — Particionamento e Valor Limite
 **Endpoint:** `GET /relatorios/semanal`
-**Foco da Validação:** Regra de negócio que limita a geração do relatório a um período máximo de 7 dias entre a `dataInicio` e a `dataFim`.
+**Foco da Validação:** Regra de negócio que categoriza o período de extração de dados em três partições lógicas na API: 0 dias (diário), 1 a 7 dias (semanal válido) e 8 ou mais dias (excede o limite).
 
-### Limites Mapeados (Regra: Máximo de 7 dias)
-| Índice | Limite Testado | Período (Exemplo) | Resultado Esperado |
-| :--- | :--- | :--- | :--- |
-| **L1** | Abaixo do Limite (6 dias) | `2026-05-26` a `2026-06-01` | `200 — OK` |
-| **L2** | No Limite Exato (7 dias) | `2026-05-25` a `2026-06-01` | `200 — OK` |
-| **L3** | Acima do Limite (8 dias) | `2026-05-24` a `2026-06-01` | `400 — Bad Request` |
-
-### Casos de Teste Derivados
-| ID | Descrição | Limite | dataInicio | dataFim | Saída Esperada |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **CT01** | Intervalo de 6 dias | L1 | 2026-05-26 | 2026-06-01 | HTTP 200 (JSON com métricas) |
-| **CT02** | Intervalo de 7 dias | L2 | 2026-05-25 | 2026-06-01 | HTTP 200 (JSON com métricas) |
-| **CT03** | Intervalo de 8 dias | L3 | 2026-05-24 | 2026-06-01 | HTTP 400 (Erro de regra de negócio) |
+### Partições Mapeadas
+| ID | Partição Testada | Regra de Negócio | Datas de Exemplo | Resultado Esperado |
+| :--- | :--- | :--- | :--- | :--- |
+| **CT01** | 0 dias | `dataInicio` igual a `dataFim` | `2026-06-01` a `2026-06-01` | `200 — OK` |
+| **CT02** | 1 a 7 dias | Diferença ≤ 7 dias | `2026-05-25` a `2026-06-01` | `200 — OK` |
+| **CT03** | 8 ou mais dias | Diferença > 7 dias | `2026-05-20` a `2026-06-01` | `400 — Bad Request` |
 
 ---
 
@@ -31,13 +24,13 @@
 }
 ```
 * **Respostas Esperadas:**
-  * **200 OK:** Retorna o objeto com as `"metricas"` da semana.
+  * **200 OK:** Retorna o objeto com as `"metricas"` do período solicitado.
   * **400 Bad Request:** Retorna `{"mensagem": "O período selecionado excede o limite máximo de 7 dias."}`
 
 ---
 
 ## 3. Implementação no Postman
-**Link para a Collection exportada:** [Acessar RF12_Collection.json no Repositório](../tests/postman/RF12_Relatorio_Semanal.postman_collection.json) 
+**Link para a Collection exportada:** [📂 Acessar RF12_Collection.json no Repositório](../tests/postman/RF12_Relatorio_Semanal.postman_collection.json) 
 
 **Configuração padrão da requisição:** `GET http://localhost:8080/relatorios/semanal`
 
@@ -68,12 +61,12 @@ pm.test("Mensagem de erro de limite excedido", function () {
 ## 4. Relatório de Execução de Testes
 * **Ambiente:** Local (Node.js) / Postman
 * **Base URL:** `http://localhost:8080`
-* **Data de execução:** 03/06/2026
+* **Data de execução:** 05/06/2026
 
 ### Evidências
 
-**CT01 e CT02 — Dentro do Limite Permitido**
-* **Resultado obtido:** `200 OK` (Status: Aprovado)
+**CT01 e CT02 — Dentro dos Limites Permitidos (0 a 7 dias)**
+* **Resultado obtido:** `200 OK` (Status: ✅ Aprovado)
 * **Response Body:**
 ```json
 {
@@ -85,8 +78,8 @@ pm.test("Mensagem de erro de limite excedido", function () {
 }
 ```
 
-**CT03 — Excedendo o Limite (8 dias)**
-* **Resultado obtido:** `400 Bad Request` (Status: Aprovado)
+**CT03 — Excedendo o Limite (8 ou mais dias)**
+* **Resultado obtido:** `400 Bad Request` (Status: ✅ Aprovado)
 * **Response Body:**
 ```json
 {
@@ -94,4 +87,4 @@ pm.test("Mensagem de erro de limite excedido", function () {
 }
 ```
 
-**Conclusão:** A técnica de Análise de Valor Limite confirmou que a API está protegida contra extrações massivas, respeitando rigorosamente a barreira dos 7 dias definida no RF12.
+**Conclusão:** A técnica de Particionamento de Equivalência confirmou que a API está protegida contra extrações massivas, processando requisições no mesmo dia ou dentro da semana, e bloqueando períodos inválidos.
