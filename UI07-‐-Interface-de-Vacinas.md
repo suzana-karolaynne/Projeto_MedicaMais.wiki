@@ -8,6 +8,18 @@ Validar o comportamento da interface de registro de vacinas, verificando se o si
 
 Robot Framework com SeleniumLibrary.
 
+## Tabela de Decisão
+
+| Condição | Regra 1 | Regra 2 |
+|---|---|---|
+| Campos preenchidos | S | N |
+| Vacina registrada com sucesso | S | N |
+| Todos os campos são obrigatórios | N | S |
+
+Legenda:
+- Regra 1: Dados válidos
+- Regra 2: Campos vazios
+
 ## Casos de Teste
 
 | Caso de Teste | Situação Testada | Resultado Esperado |
@@ -21,6 +33,8 @@ Robot Framework com SeleniumLibrary.
 
 ### CT01 - Campos obrigatórios vazios
 
+Passos executados:
+
 1. Abrir a página de Vacinas.
 2. Clicar no botão Registrar sem preencher os campos.
 3. Verificar a mensagem de erro apresentada.
@@ -32,6 +46,8 @@ Todos os campos são obrigatórios
 ---
 
 ### CT02 - Cadastro válido
+
+Passos executados:
 
 1. Abrir a página de Vacinas.
 2. Preencher os campos obrigatórios.
@@ -55,6 +71,10 @@ Vacina registrada com sucesso
 
 ## Evidências
 
+### CT01 - Campos obrigatórios
+
 <img width="1920" height="893" alt="ct01-vacina-campos-obrigatorios" src="https://github.com/user-attachments/assets/de79a22d-bf1c-4b02-9c86-d7ebb425ae35" />
+
+### CT02 - Cadastro válido
 
 <img width="1920" height="893" alt="ct02-vacina-valida" src="https://github.com/user-attachments/assets/bab235ab-f9f4-4eeb-b3ec-08cf4927473a" />
