@@ -55,4 +55,4 @@ Vacina registrada com sucesso
 
 ## Evidências
 
-Inserir prints da execução do Robot Framework.
+<img width="1920" height="893" alt="ct01-vacina-campos-obrigatorios" src="https://github.com/user-attachments/assets/de79a22d-bf1c-4b02-9c86-d7ebb425ae35" />
