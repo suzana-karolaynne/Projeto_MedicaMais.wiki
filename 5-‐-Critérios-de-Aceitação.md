@@ -71,7 +71,21 @@ Então o registro deve ser exibido
 
 **CA06.2: Filtro de histórico (Regra de Negócio)** Dado que o usuário está na tela de histórico  
 Quando aplicar um filtro  
-Então o sistema deve exibir apenas os dados correspondentes  
+Então o sistema deve exibir apenas os dados correspondentes 
+
+### CA07 – Registro de Vacinas
+
+Dado que o usuário esteja na tela de registro de vacinas,
+Quando preencher corretamente os campos obrigatórios e confirmar o cadastro,
+Então o sistema deverá registrar a vacina com sucesso.
+
+---
+
+### CA08 – Registro de Exames
+
+Dado que o usuário esteja na tela de registro de exames,
+Quando preencher corretamente os campos obrigatórios e confirmar o cadastro,
+Então o sistema deverá registrar o exame com sucesso. 
 
 
 ### Requisito Relacionado: [RF11 - Baixa de estoque automática](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/4-%E2%80%90-Requisitos)
