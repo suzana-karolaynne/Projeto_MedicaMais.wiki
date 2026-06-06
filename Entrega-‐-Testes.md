@@ -8,8 +8,8 @@
 - [[API04 - RF04 Agenda de Consultas]] - Riquelme
 - [[API05 - RF12 Geração de relatório semanal]] - Vinícius
 - [[API06 - RF13 Controle de acesso e permissões]] - Vinícius
-- [API07 - Registro de Vacinas](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/Testes-do-Yago-%E2%80%94-API#1-teste-de-api--vacinas) - Yago
-- [API08 - Registro de Exames](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/Testes-do-Yago-%E2%80%94-API#2-teste-de-api--exames) - Yago
+- [API07 - Registro de Vacinas](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/API07-%E2%80%90-Registro-de-Vacinas) - Yago
+- [API08 - Registro de Exames](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/API08-%E2%80%90-Registro-de-Exames) - Yago
 
 ---
 
