@@ -1,80 +1,259 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code-block _nghost-ng-c374796800="" class="ng-tns-c374796800-787 enable-luminous-code-block ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="code-block ng-tns-c374796800-787 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="formatted-code-block-internal-container ng-tns-c374796800-787" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="animated-opacity ng-tns-c374796800-787" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><pre _ngcontent-ng-c374796800="" class="ng-tns-c374796800-787" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c374796800="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c374796800-787" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># API03 - RF14 Registro de Sinais Vitais</span>
+# API03 - RF14 Registro de Sinais Vitais
 
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">## Requisito Relacionado</span>
-
-RF14 - Registro de sinais vitais
+**Requisito Relacionado:** RF14 - Registro de sinais vitais
 
 ---
 
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"># 1. Modelagem do Teste de API</span>
+## 1. Modelagem do Teste de API
 
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">## Técnica de Teste</span>
+* **Técnica de Teste:** Particionamento de Equivalência
+* **Endpoint:** `POST /sinais-vitais`
+* **Objetivo:** Validar o comportamento do endpoint responsável pelo registro da temperatura corporal, impedindo o envio de dados que fujam dos limites operacionais fisiológicos aceitáveis (35.0°C a 42.0°C).
 
-Particionamento de Equivalência
-
----
-
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">## Endpoint</span>
-
-POST /sinais-vitais
-
----
-
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">## Objetivo</span>
-
-Validar o comportamento do endpoint responsável pelo registro da temperatura corporal, impedindo o envio de dados que fujam dos limites operacionais fisiológicos aceitáveis (35.0°C a 42.0°C).
-
----
-
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">## Partições de Equivalência</span>
+### Partições de Equivalência
 
 | Índice | Partição | Descrição | Resultado Esperado |
-|---|---|---|---|
-| P1 | Temperatura Insuficiente | Valor abaixo do mínimo estável (ex: 34.0) | Temperatura inválida |
-| P2 | Temperatura Válida | Valor dentro da faixa normal (ex: 36.5) | Salvo com sucesso |
-| P3 | Temperatura Excessiva | Valor acima do máximo tolerável (ex: 45.0) | Temperatura inválida |
+| --- | --- | --- | --- |
+| **P1** | Temperatura Insuficiente | Valor abaixo do mínimo estável (ex: 34.0) | Temperatura inválida |
+| **P2** | Temperatura Válida | Valor dentro da faixa normal (ex: 36.5) | Salvo com sucesso |
+| **P3** | Temperatura Excessiva | Valor acima do máximo tolerável (ex: 45.0) | Temperatura inválida |
 
----
+### Casos de Teste
 
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">## Caso de Teste 01 — Temperatura Insuficiente</span>
+#### Caso de Teste 01 — Temperatura Insuficiente
 
-<span class="hljs-section" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">### Body (Request)</span>
+**Body (Request)**
 
-<span class="hljs-code" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">```json
+```json
 {
   "pressao": "120x80",
   "temperatura": 34.0,
   "frequencia": 75,
   "saturacao": 99
 }
-</span></code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h3 data-path-to-node="3" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Resultado esperado</h3><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c374796800="" class="ng-tns-c374796800-788 enable-luminous-code-block ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c374796800="" class="code-block ng-tns-c374796800-788 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><div _ngcontent-ng-c374796800="" class="formatted-code-block-internal-container ng-tns-c374796800-788" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="animated-opacity ng-tns-c374796800-788" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="code-block-decoration header-formatted gds-emphasized-body-m ng-tns-c374796800-788 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c374796800="" class="ng-tns-c374796800-788" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">JSON</span><div _ngcontent-ng-c374796800="" class="buttons ng-tns-c374796800-788 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Baixar código" gemtooltip="Baixar código" class="mat-mdc-tooltip-trigger download-button ng-tns-c374796800-788 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-294" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Baixar código" jslog="305704;track:generic_click,impression" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="arrow_circle_down" data-mat-icon-namespace="lumi-symbols" fonticon="arrow_circle_down" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----><!----><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Copiar o código" gemtooltip="Copiar o código" data-test-id="gem-copy-button" class="mat-mdc-tooltip-trigger copy-button ng-tns-c374796800-788 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-295" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Copiar o código" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="copy" data-mat-icon-namespace="lumi-symbols" fonticon="copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----></div><!----><!----></div><!----><pre _ngcontent-ng-c374796800="" class="ng-tns-c374796800-788" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c374796800="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c374796800-788" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">{
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"mensagem"</span>: <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"Temperatura inválida"</span>
-}
-</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h2 data-path-to-node="6" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Caso de Teste 02 — Temperatura Válida</h2><h3 data-path-to-node="7" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Body (Request)</h3><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c374796800="" class="ng-tns-c374796800-789 enable-luminous-code-block ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c374796800="" class="code-block ng-tns-c374796800-789 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><div _ngcontent-ng-c374796800="" class="formatted-code-block-internal-container ng-tns-c374796800-789" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="animated-opacity ng-tns-c374796800-789" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="code-block-decoration header-formatted gds-emphasized-body-m ng-tns-c374796800-789 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c374796800="" class="ng-tns-c374796800-789" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">JSON</span><div _ngcontent-ng-c374796800="" class="buttons ng-tns-c374796800-789 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Baixar código" gemtooltip="Baixar código" class="mat-mdc-tooltip-trigger download-button ng-tns-c374796800-789 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-294" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Baixar código" jslog="305704;track:generic_click,impression" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="arrow_circle_down" data-mat-icon-namespace="lumi-symbols" fonticon="arrow_circle_down" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----><!----><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Copiar o código" gemtooltip="Copiar o código" data-test-id="gem-copy-button" class="mat-mdc-tooltip-trigger copy-button ng-tns-c374796800-789 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-295" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Copiar o código" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="copy" data-mat-icon-namespace="lumi-symbols" fonticon="copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----></div><!----><!----></div><!----><pre _ngcontent-ng-c374796800="" class="ng-tns-c374796800-789" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c374796800="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c374796800-789" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">{
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"pressao"</span>: <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"120x80"</span>,
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"temperatura"</span>: <span class="hljs-number" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">36.5</span>,
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"frequencia"</span>: <span class="hljs-number" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">75</span>,
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"saturacao"</span>: <span class="hljs-number" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">99</span>
-}
-</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h3 data-path-to-node="9" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Resultado esperado</h3><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c374796800="" class="ng-tns-c374796800-790 enable-luminous-code-block ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c374796800="" class="code-block ng-tns-c374796800-790 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><div _ngcontent-ng-c374796800="" class="formatted-code-block-internal-container ng-tns-c374796800-790" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="animated-opacity ng-tns-c374796800-790" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="code-block-decoration header-formatted gds-emphasized-body-m ng-tns-c374796800-790 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c374796800="" class="ng-tns-c374796800-790" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">JSON</span><div _ngcontent-ng-c374796800="" class="buttons ng-tns-c374796800-790 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Baixar código" gemtooltip="Baixar código" class="mat-mdc-tooltip-trigger download-button ng-tns-c374796800-790 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-294" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Baixar código" jslog="305704;track:generic_click,impression" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="arrow_circle_down" data-mat-icon-namespace="lumi-symbols" fonticon="arrow_circle_down" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----><!----><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Copiar o código" gemtooltip="Copiar o código" data-test-id="gem-copy-button" class="mat-mdc-tooltip-trigger copy-button ng-tns-c374796800-790 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-295" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Copiar o código" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="copy" data-mat-icon-namespace="lumi-symbols" fonticon="copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----></div><!----><!----></div><!----><pre _ngcontent-ng-c374796800="" class="ng-tns-c374796800-790" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c374796800="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c374796800-790" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">{
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"mensagem"</span>: <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"Salvo com sucesso"</span>
-}
-</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h2 data-path-to-node="12" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Caso de Teste 03 — Temperatura Excessiva</h2><h3 data-path-to-node="13" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Body (Request)</h3><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c374796800="" class="ng-tns-c374796800-791 enable-luminous-code-block ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c374796800="" class="code-block ng-tns-c374796800-791 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><div _ngcontent-ng-c374796800="" class="formatted-code-block-internal-container ng-tns-c374796800-791" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="animated-opacity ng-tns-c374796800-791" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="code-block-decoration header-formatted gds-emphasized-body-m ng-tns-c374796800-791 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c374796800="" class="ng-tns-c374796800-791" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">JSON</span><div _ngcontent-ng-c374796800="" class="buttons ng-tns-c374796800-791 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Baixar código" gemtooltip="Baixar código" class="mat-mdc-tooltip-trigger download-button ng-tns-c374796800-791 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-294" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Baixar código" jslog="305704;track:generic_click,impression" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="arrow_circle_down" data-mat-icon-namespace="lumi-symbols" fonticon="arrow_circle_down" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----><!----><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Copiar o código" gemtooltip="Copiar o código" data-test-id="gem-copy-button" class="mat-mdc-tooltip-trigger copy-button ng-tns-c374796800-791 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-295" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Copiar o código" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="copy" data-mat-icon-namespace="lumi-symbols" fonticon="copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----></div><!----><!----></div><!----><pre _ngcontent-ng-c374796800="" class="ng-tns-c374796800-791" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c374796800="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c374796800-791" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">{
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"pressao"</span>: <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"120x80"</span>,
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"temperatura"</span>: <span class="hljs-number" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">45.0</span>,
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"frequencia"</span>: <span class="hljs-number" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">75</span>,
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"saturacao"</span>: <span class="hljs-number" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">99</span>
-}
-</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h3 data-path-to-node="15" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Resultado esperado</h3><response-element class="" ng-version="0.0.0-PLACEHOLDER" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><!----><!----><!----><!----><code-block _nghost-ng-c374796800="" class="ng-tns-c374796800-792 enable-luminous-code-block ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><!----><div _ngcontent-ng-c374796800="" class="code-block ng-tns-c374796800-792 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" jslog="223238;track:impression,attention;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]]" style="display: block; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><div _ngcontent-ng-c374796800="" class="formatted-code-block-internal-container ng-tns-c374796800-792" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="animated-opacity ng-tns-c374796800-792" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><div _ngcontent-ng-c374796800="" class="code-block-decoration header-formatted gds-emphasized-body-m ng-tns-c374796800-792 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span _ngcontent-ng-c374796800="" class="ng-tns-c374796800-792" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">JSON</span><div _ngcontent-ng-c374796800="" class="buttons ng-tns-c374796800-792 ng-star-inserted" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Baixar código" gemtooltip="Baixar código" class="mat-mdc-tooltip-trigger download-button ng-tns-c374796800-792 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-294" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Baixar código" jslog="305704;track:generic_click,impression" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="arrow_circle_down" data-mat-icon-namespace="lumi-symbols" fonticon="arrow_circle_down" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----><!----><gem-icon-button _ngcontent-ng-c374796800="" tabindex="-1" type="onSurface" size="small" theme="lm" arialabel="Copiar o código" gemtooltip="Copiar o código" data-test-id="gem-copy-button" class="mat-mdc-tooltip-trigger copy-button ng-tns-c374796800-792 gem-button gem-button-badge-size-small gem-button-size-small gem-button-type-on-surface lm-enabled ng-star-inserted" _nghost-ng-c3912307295="" aria-describedby="cdk-describedby-message-ng-1-295" cdk-describedby-host="ng-1" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><!----><button _ngcontent-ng-c3912307295="" maticonbutton="" matbadgeposition="after" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-badge mat-unthemed mat-badge-overlap mat-badge-above mat-badge-after mat-badge-small mat-badge-hidden ng-star-inserted" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" mat-ripple-loader-centered="" aria-label="Copiar o código" jslog="179062;track:generic_click,impression;BardVeMetadataKey:[[&quot;r_3c214ccf65a46b6e&quot;,&quot;c_10d3ec1d69a31b06&quot;,null,&quot;rc_004c7302f725a250&quot;,null,null,&quot;pt&quot;,null,1,null,null,1,0]];mutable:true" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><gem-icon _ngcontent-ng-c3912307295="" _nghost-ng-c4009313771="" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><mat-icon _ngcontent-ng-c4009313771="" role="img" class="mat-icon notranslate lm-icon-l lumi-symbols mat-ligature-font mat-icon-no-color ng-star-inserted" aria-hidden="true" data-mat-icon-type="font" data-mat-icon-name="copy" data-mat-icon-namespace="lumi-symbols" fonticon="copy" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></mat-icon><!----><!----><!----></gem-icon><!----><span class="mat-focus-indicator" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span><span class="mat-mdc-button-touch-target" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"></span></button><!----></gem-icon-button><!----><!----><!----><!----></div><!----><!----></div><!----><pre _ngcontent-ng-c374796800="" class="ng-tns-c374796800-792" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code _ngcontent-ng-c374796800="" role="text" data-test-id="code-content" class="code-container formatted ng-tns-c374796800-792" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">{
-  <span class="hljs-attr" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"mensagem"</span>: <span class="hljs-string" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">"Temperatura inválida"</span>
-}
-</code></pre><!----></div></div></div><!----><!----><!----></code-block><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></response-element><h1 data-path-to-node="18" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">2. Documentação do Endpoint</h1><h2 data-path-to-node="19" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Endpoint</h2><p data-path-to-node="20" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">POST /sinais-vitais</p><h2 data-path-to-node="22" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Descrição</h2><p data-path-to-node="23" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Endpoint responsável por registrar os dados fisiológicos diários aferidos do paciente idoso.</p><h2 data-path-to-node="25" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Requisição</h2><h3 data-path-to-node="26" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Headers</h3>
-Key | Value
--- | --
-Content-Type | application/json
 
-<h2 data-path-to-node="87" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Conclusão</h2><p data-path-to-node="88" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Os testes executados apresentaram conformidade com o comportamento esperado do endpoint de sinais vitais, sem divergências entre resultado esperado e resultado obtido.</p></body></html><!--EndFragment-->
-</body>
-</html>
+```
+
+**Resultado Esperado**
+
+```json
+{
+  "mensagem": "Temperatura inválida"
+}
+
+```
+
+#### Caso de Teste 02 — Temperatura Válida
+
+**Body (Request)**
+
+```json
+{
+  "pressao": "120x80",
+  "temperatura": 36.5,
+  "frequencia": 75,
+  "saturacao": 99
+}
+
+```
+
+**Resultado Esperado**
+
+```json
+{
+  "mensagem": "Salvo com sucesso"
+}
+
+```
+
+#### Caso de Teste 03 — Temperatura Excessiva
+
+**Body (Request)**
+
+```json
+{
+  "pressao": "120x80",
+  "temperatura": 45.0,
+  "frequencia": 75,
+  "saturacao": 99
+}
+
+```
+
+**Resultado Esperado**
+
+```json
+{
+  "mensagem": "Temperatura inválida"
+}
+
+```
+
+---
+
+## 2. Documentação do Endpoint
+
+* **Endpoint:** `POST /sinais-vitais`
+* **Descrição:** Endpoint responsável por registrar os dados fisiológicos diários aferidos do paciente idoso.
+
+### Requisição
+
+**Headers**
+
+| Key | Value |
+| --- | --- |
+| Content-Type | application/json |
+
+**Body**
+
+```json
+{
+  "pressao": "string",
+  "temperatura": "number",
+  "frequencia": "number",
+  "saturacao": "number"
+}
+
+```
+
+### Respostas
+
+**201 — Salvo com sucesso**
+
+```json
+{
+  "mensagem": "Salvo com sucesso"
+}
+
+```
+
+**400 — Temperatura inválida**
+
+```json
+{
+  "mensagem": "Temperatura inválida"
+}
+
+```
+
+---
+
+## 3. Implementação do Teste no Postman
+
+* **Endpoint testado:** `POST http://localhost:3000/sinais-vitais`
+* **Autenticação:** Não aplicável.
+
+**Configuração da Requisição (Headers)**
+
+| Key | Value |
+| --- | --- |
+| Content-Type | application/json |
+
+#### Caso de Teste 02 — Temperatura Válida (Caminho Feliz)
+
+**Body (Request)**
+
+```json
+{
+  "pressao": "120x80",
+  "temperatura": 36.5,
+  "frequencia": 75,
+  "saturacao": 99
+}
+
+```
+
+**Testes (Postman - Tests)**
+
+```javascript
+pm.test("Status code deve ser 201 no cenário válido", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Mensagem de sucesso", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Salvo com sucesso");
+});
+
+```
+
+### Procedimento de Execução
+
+1. Iniciar a API local com:
+```bash
+
+```
+
+
+
+node server.js
+
+```
+2. Abrir o Postman.
+3. Criar uma requisição **POST** para:
+   ```text
+http://localhost:3000/sinais-vitais
+
+```
+
+4. Selecionar **Body** > **raw** > **JSON**.
+5. Inserir o Body correspondente ao caso de teste.
+6. Inserir os scripts na aba **Scripts** > **Post-response** (ou aba *Tests* nas versões anteriores).
+7. Executar a requisição clicando em **Send**.
+8. Validar os resultados na aba **Test Results**.
+
+---
+
+## 4. Relatório de Execução
+
+* **Endpoint testado:** `POST /sinais-vitais`
+
+### Ambiente de Testes
+
+| Item | Valor |
+| --- | --- |
+| Ferramenta | Postman |
+| Ambiente | Localhost |
+| Base URL | `http://localhost:3000` |
+
+### Detalhamento dos Testes
+
+**CT01 — Temperatura Insuficiente (34.0)**
+
+* **Resultado esperado:** 400 — Temperatura inválida
+* **Resultado obtido:** 400 — Temperatura inválida
+* **Status:** ✅ Aprovado
+* **Evidência:**
+```json
+
+```
+
+
+
+{
+"mensagem": "Temperatura inválida"
+}
+
+```
+
+**CT02 — Temperatura Válida (36.5)**
+* **Resultado esperado:** 201 — Salvo com sucesso
+* **Resultado obtido:** 201 — Salvo com sucesso
+* **Status:** ✅ Aprovado
+* **Evidência:**
+  ```json
+  {
+    "mensagem": "Salvo com sucesso"
+  }
+
+```
+
+### Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+| --- | --- | --- |
+| **3** | **3** | **0** |
+
+### Conclusão
+
+> Os testes executados apresentaram conformidade com o comportamento esperado do endpoint de sinais vitais, sem divergências entre o resultado esperado e o resultado obtido.
