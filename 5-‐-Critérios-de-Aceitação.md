@@ -73,20 +73,30 @@ Então o registro deve ser exibido
 Quando aplicar um filtro  
 Então o sistema deve exibir apenas os dados correspondentes 
 
-### CA07 – Registro de Vacinas
+---
 
-Dado que o usuário esteja na tela de registro de vacinas,
-Quando preencher corretamente os campos obrigatórios e confirmar o cadastro,
-Então o sistema deverá registrar a vacina com sucesso.
+### Requisito Relacionado: [RF07 - Registro de Vacinas](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/4-%E2%80%90-Requisitos)
+
+**CA07.1: Registro de vacina (Caminho Principal)** Dado que o usuário esteja na tela de vacinas  
+Quando preencher corretamente os campos obrigatórios e confirmar o cadastro  
+Então o sistema deve registrar a vacina com sucesso  
+
+**CA07.2: Campo obrigatório ausente (Exceção)** Dado que o usuário esteja realizando o cadastro de uma vacina  
+Quando deixar um dos campos obrigatórios em branco e tentar salvar  
+Então o sistema deve impedir o cadastro e exibir uma mensagem de erro  
 
 ---
 
-### CA08 – Registro de Exames
+### Requisito Relacionado: [RF08 - Registro de Exames](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/4-%E2%80%90-Requisitos)
 
-Dado que o usuário esteja na tela de registro de exames,
-Quando preencher corretamente os campos obrigatórios e confirmar o cadastro,
-Então o sistema deverá registrar o exame com sucesso. 
+**CA08.1: Registro de exame (Caminho Principal)** Dado que o usuário esteja na tela de exames  
+Quando preencher corretamente os campos obrigatórios e confirmar o cadastro  
+Então o sistema deve registrar o exame com sucesso  
 
+**CA08.2: Campo obrigatório ausente (Exceção)** Dado que o usuário esteja realizando o cadastro de um exame  
+Quando deixar um dos campos obrigatórios em branco e tentar salvar  
+Então o sistema deve impedir o cadastro e exibir uma mensagem de erro
+---
 
 ### Requisito Relacionado: [RF11 - Baixa de estoque automática](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/4-%E2%80%90-Requisitos)
 
