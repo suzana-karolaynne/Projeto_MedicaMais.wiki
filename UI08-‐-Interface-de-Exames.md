@@ -58,5 +58,5 @@ Exame registrado com sucesso
 ---
 
 ## Evidências
+<img width="1920" height="893" alt="ct01-exame-campos-obrigatorios" src="https://github.com/user-attachments/assets/6d2ec9db-360e-4029-b249-9b7015eb957d" />
 
-Inserir os prints gerados durante a execução do Robot Framework.
