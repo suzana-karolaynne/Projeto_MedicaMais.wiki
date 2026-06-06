@@ -1,83 +1,58 @@
-# Testes de Interface
-
-Esta página apresenta os testes automatizados de interface realizados utilizando Robot Framework e SeleniumLibrary.
-
----
-
 # UI07 - Interface de Vacinas
 
 ## Objetivo do teste
 
-Validar o comportamento da tela de registro de vacinas.
+Validar o comportamento da interface de registro de vacinas, verificando se o sistema apresenta as mensagens corretas para cenários de erro e sucesso.
+
+## Ferramenta utilizada
+
+Robot Framework com SeleniumLibrary.
 
 ## Casos de Teste
 
-| Caso | Situação | Resultado Esperado |
-|--------|--------|--------|
-| CT01 | Campos obrigatórios vazios | Mensagem de erro |
-| CT02 | Dados válidos | Cadastro realizado |
+| Caso de Teste | Situação Testada | Resultado Esperado |
+|---|---|---|
+| CT01 | Campos obrigatórios vazios | Exibir mensagem de erro |
+| CT02 | Dados válidos | Vacina registrada com sucesso |
 
 ---
 
 ## Implementação
 
-### CT01
+### CT01 - Campos obrigatórios vazios
 
-1. Abrir vacinas.html
-2. Clicar em Registrar
-3. Validar mensagem de erro
+1. Abrir a página de Vacinas.
+2. Clicar no botão Registrar sem preencher os campos.
+3. Verificar a mensagem de erro apresentada.
 
-### CT02
+Resultado esperado:
 
-1. Preencher todos os campos
-2. Clicar em Registrar
-3. Validar mensagem de sucesso
+Todos os campos são obrigatórios
+
+---
+
+### CT02 - Cadastro válido
+
+1. Abrir a página de Vacinas.
+2. Preencher os campos obrigatórios.
+3. Clicar no botão Registrar.
+4. Verificar a mensagem de sucesso.
+
+Resultado esperado:
+
+Vacina registrada com sucesso
 
 ---
 
 ## Resultado
 
-| Caso | Resultado |
-|--------|--------|
+| Caso de Teste | Resultado Obtido |
+|---|---|
 | CT01 | Aprovado |
 | CT02 | Aprovado |
 
 ---
 
-# UI08 - Interface de Exames
+## Evidências
 
-## Objetivo do teste
-
-Validar o comportamento da tela de registro de exames.
-
-## Casos de Teste
-
-| Caso | Situação | Resultado Esperado |
-|--------|--------|--------|
-| CT01 | Campos obrigatórios vazios | Mensagem de erro |
-| CT02 | Dados válidos | Cadastro realizado |
-
----
-
-## Implementação
-
-### CT01
-
-1. Abrir exames.html
-2. Clicar em Registrar
-3. Validar mensagem de erro
-
-### CT02
-
-1. Preencher todos os campos
-2. Clicar em Registrar
-3. Validar mensagem de sucesso
-
----
-
-## Resultado
-
-| Caso | Resultado |
-|--------|--------|
-| CT01 | Aprovado |
-| CT02 | Aprovado |
+Inserir prints da execução do Robot Framework.
