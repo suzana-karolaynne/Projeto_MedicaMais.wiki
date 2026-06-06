@@ -71,8 +71,8 @@ Ver critério de aceitação: [CA06 – Histórico de atividades](https://github
 ---
 
 ### RF07 - Registro de Vacinas
-**Classificação:** Funcional
-**Referência:** RdN07, HdU07
+**Classificação:** Funcional  
+**Referência:** RdN07, HdU07  
 
 O sistema deve permitir o registro das vacinas aplicadas ao idoso, armazenando informações como nome da vacina, data de aplicação e dose administrada, possibilitando o acompanhamento do histórico de imunização.
 
@@ -81,14 +81,15 @@ Ver critério de aceitação: CA07 – Registro de Vacinas
 ---
 
 ### RF08 - Registro de Exames
-**Classificação:** Funcional
-**Referência:** RdN08, HdU08
+**Classificação:** Funcional  
+**Referência:** RdN08, HdU08  
 
 O sistema deve permitir o registro dos exames realizados pelo idoso, armazenando informações como nome do exame, data de realização e resultado, possibilitando o acompanhamento clínico e histórico médico.
 
 Ver critério de aceitação: CA08 – Registro de Exames
 
 ---
+
 ### RF11 - Baixa de estoque automática
 **Classificação:** Funcional  
 **Referência:** RdN11, HdU11  
