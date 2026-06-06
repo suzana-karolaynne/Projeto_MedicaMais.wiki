@@ -59,4 +59,4 @@ Vacina registrada com sucesso
 
 ## Evidências
 
-Inserir os prints gerados durante a execução do Robot Framework.
+<img width="1111" height="942" alt="ct01-api-vacina-valida" src="https://github.com/user-attachments/assets/831a884b-df6e-43e0-800b-58c17f058856" />
