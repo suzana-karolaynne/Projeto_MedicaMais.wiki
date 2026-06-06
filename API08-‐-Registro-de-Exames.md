@@ -80,4 +80,5 @@ Status: APROVADO
 
 ## Evidências
 
-Inserir print da execução do Postman.
+![alt](url)
+<img width="1185" height="820" alt="ct01-api-exame-valido" src="https://github.com/user-attachments/assets/e21888b2-a1d0-42df-b55f-0cca61d06ecc" />
