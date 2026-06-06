@@ -22,7 +22,7 @@
 - [[UI05 - RF12 Geração de Relatório semanal]] - Vinícius
 - [[UI06 - RF13 Controle de acesso e permissões]] - Vinícius
 - [UI07 - Interface de Vacinas](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/Testes-do-Yago-%E2%80%94-Interface#1-teste-de-interface--vacinas) - Yago
-- [UI08 - Interface de Exames](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/Testes-do-Yago-%E2%80%94-Interface#2-teste-de-interface--exames) - Yago
+- [[UI08 - Interface de Exames]] - Yago
 
 ---
 
