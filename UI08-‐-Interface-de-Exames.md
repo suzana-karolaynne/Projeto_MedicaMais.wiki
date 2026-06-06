@@ -8,6 +8,18 @@ Validar o comportamento da interface de registro de exames, verificando se o sis
 
 Robot Framework com SeleniumLibrary.
 
+## Tabela de Decisão
+
+| Condição | Regra 1 | Regra 2 |
+|---|---|---|
+| Campos preenchidos | S | N |
+| Exame registrado com sucesso | S | N |
+| Todos os campos são obrigatórios | N | S |
+
+Legenda:
+- Regra 1: Dados válidos
+- Regra 2: Campos vazios
+
 ## Casos de Teste
 
 | Caso de Teste | Situação Testada | Resultado Esperado |
@@ -58,6 +70,11 @@ Exame registrado com sucesso
 ---
 
 ## Evidências
+
+### CT01 - Campos obrigatórios
+
 <img width="1920" height="893" alt="ct01-exame-campos-obrigatorios" src="https://github.com/user-attachments/assets/6d2ec9db-360e-4029-b249-9b7015eb957d" />
+
+### CT02 - Cadastro válido
 
 <img width="1920" height="893" alt="ct02-exame-valido" src="https://github.com/user-attachments/assets/75f1b87d-06f8-4abd-9abe-6d61aebccacd" />
