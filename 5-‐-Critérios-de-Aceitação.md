@@ -75,7 +75,7 @@ Então o sistema deve exibir apenas os dados correspondentes
 
 ---
 
-### Requisito Relacionado: RF07 - Registro de Vacinas
+### Requisito Relacionado: [RF07 - Registro de Vacinas](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/4-%E2%80%90-Requisitos)
 
 **CA07.1: Registro de vacina (Caminho Principal)**
 Dado que o usuário esteja na tela de vacinas
@@ -89,7 +89,8 @@ Então o sistema deve impedir o cadastro e exibir uma mensagem de erro
 
 ---
 
-### Requisito Relacionado: RF08 - Registro de Exames
+### Requisito Relacionado: [RF08 - Registro de Exames](https://github.com/suzana-karolaynne/Projeto_MedicaMais/wiki/4-%E2%80%90-Requisitos)
+
 
 **CA08.1: Registro de exame (Caminho Principal)**
 Dado que o usuário esteja na tela de exames
