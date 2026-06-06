@@ -48,4 +48,4 @@ Legenda:
   "dataAplicacao": "2026-05-31",
   "dose": "Primeira dose"
 }
-<img width="1111" height="942" alt="image" src="https://github.com/user-attachments/assets/27f30900-1083-4b91-b696-95d83463305d" />
+<img width="1111" height="942" alt="image" src="https://github.com/user-attachments/assets/27f30900-1083-4b91-b696-95d83463305d"/>
