@@ -76,19 +76,3 @@ https://github.com/suzana-karolaynne/Projeto_MedicaMais/blob/main/tests/ui_sinai
 
 ```bash
 python -m robot tests/ui_sinais_vitais.robot
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1 data-path-to-node="5" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">3. Resultados da Execução</h1><h2 data-path-to-node="6" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Ambiente de Testes</h2>
-Item | Valor
--- | --
-Ferramenta | Robot Framework
-Biblioteca | SeleniumLibrary
-Navegador | Google Chrome
-Ambiente | Localhost
-URL | http://localhost:3000/sinais_vitais.html
-Data de execução | 31/05/2026
-
-<h1 data-path-to-node="22" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Conclusão</h1><p data-path-to-node="23" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de sinais vitais, sem divergências entre os resultados esperados e os resultados obtidos.</p></body></html><!--EndFragment-->
-</body>
-</html>
