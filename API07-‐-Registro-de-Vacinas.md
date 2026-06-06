@@ -48,18 +48,3 @@ Legenda:
   "dataAplicacao": "2026-05-31",
   "dose": "Primeira dose"
 }
-
-
-
-
-### Evidências
-
-**Resultado obtido:**
-
-- Status Code: 201 Created
-- Requisição executada com sucesso
-- Registro salvo corretamente no sistema
-
-**Print da execução:**
-<img width="1111" height="942" alt="ct01-api-vacina-valida" src="https://github.com/user-attachments/assets/33c92c21-ebdb-4d0d-841b-85c6c434455e" />
-
