@@ -1,62 +1,50 @@
-# UI07 - Interface de Vacinas
+# API07 - Registro de Vacinas
 
 ## Objetivo do teste
 
-Validar o comportamento da interface de registro de vacinas, verificando se o sistema apresenta as mensagens corretas para cenários de erro e sucesso.
+Validar o endpoint responsável pelo registro de vacinas, verificando se o sistema aceita dados válidos e trata corretamente entradas inválidas.
 
-## Ferramenta utilizada
+## Endpoint testado
 
-Robot Framework com SeleniumLibrary.
+POST http://localhost:3000/vacinas
+
+## Técnica de modelagem utilizada
+
+Particionamento de Equivalência.
+
+## Tabela de Decisão
+
+| Condição | Regra 1 | Regra 2 | Regra 3 |
+|---|---|---|---|
+| Todos os campos preenchidos | S | N | S |
+| Data válida | S | S | N |
+| Cadastro realizado | S | N | N |
+| Mensagem de erro | N | S | S |
+
+Legenda:
+- Regra 1: Dados válidos
+- Regra 2: Campo obrigatório ausente
+- Regra 3: Data inválida
 
 ## Casos de Teste
 
-| Caso de Teste | Situação Testada | Resultado Esperado |
+| Caso de Teste | Regra | Resultado Esperado |
 |---|---|---|
-| CT01 | Campos obrigatórios vazios | Exibir mensagem de erro |
-| CT02 | Dados válidos | Vacina registrada com sucesso |
+| CT01 | R1 | Vacina registrada com sucesso |
+| CT02 | R2 | Todos os campos são obrigatórios |
+| CT03 | R3 | Data de aplicação inválida |
 
 ---
 
 ## Implementação
 
-### CT01 - Campos obrigatórios vazios
+### CT01 - Vacina válida
 
-Passos executados:
+#### Body
 
-1. Abrir a página de Vacinas.
-2. Clicar no botão Registrar sem preencher os campos.
-3. Verificar a mensagem de erro apresentada.
-
-Resultado esperado:
-
-Todos os campos são obrigatórios
-
----
-
-### CT02 - Cadastro válido
-
-Passos executados:
-
-1. Abrir a página de Vacinas.
-2. Preencher os campos obrigatórios.
-3. Clicar no botão Registrar.
-4. Verificar a mensagem de sucesso.
-
-Resultado esperado:
-
-Vacina registrada com sucesso
-
----
-
-## Resultado
-
-| Caso de Teste | Resultado Obtido |
-|---|---|
-| CT01 | Aprovado |
-| CT02 | Aprovado |
-
----
-
-## Evidências
-
-<img width="1111" height="942" alt="ct01-api-vacina-valida" src="https://github.com/user-attachments/assets/831a884b-df6e-43e0-800b-58c17f058856" />
+```json
+{
+  "nomeVacina": "Influenza",
+  "dataAplicacao": "2026-05-31",
+  "dose": "Primeira dose"
+}
