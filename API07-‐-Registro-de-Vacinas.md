@@ -48,11 +48,3 @@ Legenda:
   "dataAplicacao": "2026-05-31",
   "dose": "Primeira dose"
 }
-
-
-
----
-
-### Evidências
-
-<img width="1111" height="942" alt="ct01-api-vacina-valida" src="https://github.com/user-attachments/assets/8c604495-8cb8-49e9-aee0-17a530966a02" />
